@@ -38,15 +38,13 @@ experiences:
     location: WP. Kuala Lumpur
     time: Aug 2022 — Present
     highlights:
-      - Own production integrations with 90+ mobile network operators serving 1.5M+ active subscribers on a PHP/Laravel high-availability billing platform.
+      - Own production integrations with 90+ mobile network operators serving 1.5M+ active subscribers on a PHP high-availability billing platform.
       - Led the build-out of an automated PHPUnit suite across the platform.
-      - Engineered a 3-layer duplicate-subscription prevention system (application guard + model-level lock + database unique constraint) for a payment gateway.
       - "Built AI agent: AI-powered CI pipeline (n8n + GitLab) that auto-reviews merge requests and posts inline bug-flagging comments."
       - "Built AI assistant: a Slack bot for natural-language queries against production databases, adopted across departments."
       - Founded an internal AI Agent Skills Hub (Claude Code / Cursor / OpenCode) — grew to 7 team-contributed skills.
     stack:
       - PHP
-      - Laravel
       - MySQL
       - PostgreSQL
       - GitLab CI
