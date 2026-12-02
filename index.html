@@ -33,7 +33,7 @@ layout: default
 
     <h1 class="hero-title">
       I build the backends that <span class="grad">don't go down</span>,<br>
-      and the AI tooling that <span class="grad">make teams 2–3× faster</span>.
+      and the AI agents that <span class="grad">watch them</span>.
     </h1>
 
     <p class="hero-lead">{{ summary | strip_newlines }}</p>
@@ -112,6 +112,9 @@ layout: default
           </div>
           <h3 class="ai-name">{{ p.name }}</h3>
           <p class="ai-tagline">{{ p.tagline }}</p>
+          {% if p.problem %}<p class="ai-tagline"><strong>Problem:</strong> {{ p.problem }}</p>
+          <p class="ai-tagline"><strong>Built:</strong> {{ p.built }}</p>
+          <p class="ai-tagline"><strong>Proof:</strong> {{ p.proof }}</p>{% endif %}
           <ul class="stack-row">
             {% for t in p.stack %}<li class="chip chip-accent">{{ t }}</li>{% endfor %}
           </ul>
@@ -197,7 +200,7 @@ layout: default
   <div class="container contact-inner">
     <span class="section-eyebrow mono">// 06 — contact</span>
     <h2 class="contact-title">Looking for a senior backend engineer who ships AI tooling?</h2>
-    <p class="contact-lead">Open to senior backend and AI engineering roles globally. Currently based in Kuala Lumpur.</p>
+    <p class="contact-lead">Open to senior backend and AI engineering roles globally. Remote from Cairo, Egypt, with 4+ hours overlap with US Eastern.</p>
     <div class="hero-cta">
       <a class="btn btn-primary btn-lg" href="mailto:{{ s.email }}">Email — {{ s.email }}</a>
       <a class="btn btn-ghost btn-lg" href="https://github.com/{{ s.github }}" target="_blank" rel="noopener">github.com/{{ s.github }}</a>
