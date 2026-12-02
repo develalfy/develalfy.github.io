@@ -20,7 +20,7 @@ stats:
   - value: 90+
     label: mobile operators integrated
   - value: ~50%
-    label: test coverage, 0 → 21k lines
+    label: test coverage, 21k+ lines of tests
 
 # Career summary — concise, present-tense, scannable
 summary: |
@@ -35,7 +35,7 @@ summary: |
 experiences:
   - role: Senior Software Engineer
     company: Sam Media
-    location: WP. Kuala Lumpur
+    location: Kuala Lumpur, Malaysia
     time: Aug 2022 — Present
     highlights:
       - Own production integrations with 90+ mobile network operators serving 1.5M+ active subscribers on a PHP high-availability billing platform.
@@ -62,10 +62,10 @@ experiences:
     location: Cairo, Egypt
     time: Nov 2018 — Jul 2022
     highlights:
-      - Led a 4–5 engineer cross-functional squad (backend, frontend, QA, UI/UX) on a large-scale investment management platform — 100% sprint goal completion, zero critical regressions across all release cycles.
+      - Led a 4–5 engineer cross-functional squad (backend, frontend, QA, UI/UX) on a large-scale investment management platform — 100% sprint goal completion, zero critical regressions for ~1 year.
       - Drove PHPUnit coverage from 0% to 40% on a greenfield codebase; established team-wide testing standards and code review practices.
       - Implemented CI/CD on Azure DevOps, enabling daily releases and eliminating manual deployment steps.
-      - Refactored core domain components to SOLID — measurably reduced regression rate.
+      - Refactored core domain components to SOLID to reduce regressions.
     stack:
       - Laravel
       - MySQL
@@ -89,16 +89,6 @@ experiences:
       - AWS
       - Docker
       - WordPress
-
-  - role: Backend Developer
-    company: Botler.io
-    location: Dubai, UAE
-    time: May 2017 — Sep 2017
-    highlights:
-      - Worked on a chatbot service for companies.
-    stack:
-      - Laravel
-      - Docker
 
   - role: Backend Developer
     company: Ousta Technologies
@@ -127,23 +117,15 @@ experiences:
       - MySQL
       - Zend Framework 2
 
-  - role: PHP Developer
-    company: ieasoft
-    location: Egypt
-    time: Sep 2013 — Jul 2014
+  - role: Earlier experience
+    company: ieasoft, emagile, Botler.io
+    location: Egypt · Dubai (remote)
+    time: 2013 — 2017
     highlights:
-      - Co-founded and developed several web applications.
+      - PHP and Laravel web applications, including a chatbot service for companies.
     stack:
       - PHP
-
-  - role: PHP Developer
-    company: emagile
-    location: Egypt
-    time: Apr 2013 — Sep 2013
-    highlights:
-      - Developed several web applications.
-    stack:
-      - PHP
+      - Laravel
 
 # AI sidebar — current focus / differentiator
 ai:
@@ -187,13 +169,17 @@ skills:
     - Sentry
     - Kibana
     - n8n
+    - PHPUnit
+    - Mockery
+    - Symfony
+    - Doctrine
+    - Grafana
+    - Redshift
   working:
     - Bash
     - Node.js
     - Python
     - Azure DevOps
-    - Mockery
-    - PHPUnit
     - WordPress
     - JavaScript
 
