@@ -3,7 +3,7 @@ sidebar:
   name: Ashraf Elalfi
   initials: AE
   tagline: Senior Backend Engineer · AI Automation Builder
-  location: Kuala Lumpur, Malaysia
+  location: Cairo, Egypt · Remote
   status: Open to senior backend & AI engineering roles
   email: iam@develalfy.me
   github: develalfy
@@ -26,10 +26,10 @@ stats:
 summary: |
   I build reliable, high-availability backends and I automate the repetitive
   parts so engineering teams ship faster. My stack is PHP/Laravel, MySQL,
-  PostgreSQL, AWS, Docker, RabbitMQ, and Redis. Right now I focus on building
-  AI tooling that makes engineering teams 2–3× more productive — auto-reviewing
-  merge requests, querying production databases in plain English, and codifying
-  team knowledge into reusable skills.
+  PostgreSQL, AWS, Docker, RabbitMQ, and Redis. For the past year I have been
+  building AI agents in production: an agent that watches a billing platform
+  every night and assigns each anomaly to an owner, an AI merge-request
+  reviewer, and a shared library of agent skills for my team.
 
 # Experience — newest first, terse, no fluff
 experiences:
@@ -40,8 +40,9 @@ experiences:
     highlights:
       - Own production integrations with 90+ mobile network operators serving 1.5M+ active subscribers on a PHP high-availability billing platform.
       - Built a PHPUnit suite from zero across 20+ architectural layers (~50% coverage, 21,000+ LOC) — hundreds of test files.
-      - "Built SAMurAI: AI-powered CI pipeline (n8n + GitLab) that auto-reviews merge requests and posts inline bug-flagging comments."
-      - "Built SAM Assistant: a Slack bot for natural-language queries against production databases, adopted across departments."
+      - "Built SAMurAI: a read-only AI agent in Slack that answers Engineering, QA and Customer Care from production data (MySQL, PostgreSQL, Redshift, logs, Sentry, Grafana)."
+      - "Built Anomaly Hunter: a nightly SAMurAI report that ranks billing anomalies by severity, tags the responsible country owner and tracks each one until it is closed."
+      - "Built an AI merge-request reviewer on n8n + GitLab CI that posts inline bug-flagging comments."
       - Founded an internal AI Agent Skills Hub (Claude Code / Cursor / OpenCode) — grew to 7 team-contributed skills.
     stack:
       - PHP
@@ -61,7 +62,7 @@ experiences:
     location: Cairo, Egypt
     time: Nov 2018 — Jul 2022
     highlights:
-      - Led a ~5-engineer squad on a large-scale investment management platform — 100% sprint goal completion, zero critical regressions across all release cycles.
+      - Led a 4–5 engineer cross-functional squad (backend, frontend, QA, UI/UX) on a large-scale investment management platform — 100% sprint goal completion, zero critical regressions across all release cycles.
       - Drove PHPUnit coverage from 0% to 40% on a greenfield codebase; established team-wide testing standards and code review practices.
       - Implemented CI/CD on Azure DevOps, enabling daily releases and eliminating manual deployment steps.
       - Refactored core domain components to SOLID — measurably reduced regression rate.
@@ -148,17 +149,20 @@ experiences:
 ai:
   title: Currently building with AI
   intro: |
-    I treat AI as a leverage layer on top of solid engineering. The work below
-    is what I'm shipping right now, on top of my day job at Sam Media.
+    I treat AI as a leverage layer on top of solid engineering. For over a year
+    I have shipped AI agents into production at Sam Media. Here is what they do and how I know they work.
   projects:
-    - name: SAMurAI
+    - name: SAMurAI + Anomaly Hunter
+      kind: Case study · production AI agent
+      tagline: A read-only AI agent in Slack for a billing platform serving 1.5M+ subscribers.
+      problem: Billing anomalies across 90+ operators were spotted late, by people checking dashboards by hand, and nobody clearly owned the follow-up.
+      built: An agent with read-only access to MySQL, PostgreSQL, Redshift, logs, Sentry and Grafana. Every night it posts a red/orange/yellow anomaly report, tags the country owner and tracks their reply. It also answers Grafana alerts with the next step, and it answers team questions in Slack.
+      proof: It runs in production every night. Each red or orange finding gets a named owner and a tracked status, and its alert replies were checked against real alerts.
+      stack: [Hermes Agent, Claude, Slack, MySQL, PostgreSQL, Redshift, Grafana, Sentry]
+    - name: AI MR Reviewer
       kind: AI CI pipeline
-      tagline: Auto-reviews every merge request and posts inline bug-flagging comments.
-      stack: [n8n, GitLab, Claude API]
-    - name: SAM Assistant
-      kind: Slack bot
-      tagline: Natural-language queries against production databases — adopted across departments.
-      stack: [n8n, Slack API, Postgres, MySQL]
+      tagline: Reviews every merge request and posts inline bug-flagging comments.
+      stack: [n8n, GitLab CI, Claude API]
     - name: AI Agent Skills Hub
       kind: Internal skills repo
       tagline: 7 team-contributed skills covering PHPUnit generation, PHP upgrades, and production log investigation via SSH.
