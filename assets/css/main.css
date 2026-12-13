@@ -127,9 +127,6 @@ main:focus { outline: none; }
 .hero-copy { grid-area: copy; } .console { grid-area: console; } .hero-grid > .metrics { grid-area: metrics; margin-top: 0; }
 @media (min-width: 64em) { .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "copy console" "metrics metrics"; gap: var(--s7); } .hero-grid > .metrics { margin-top: var(--s2); } }
 
-.status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-xs); color: var(--text-2); padding: .3rem .7rem .3rem .55rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-raised); }
-.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(95, 211, 154, .5); animation: pulse 2.4s var(--ease) infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 6px rgba(95, 211, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(95, 211, 154, 0); } }
 .kicker { margin-top: var(--s5); color: var(--text-2); font-size: var(--fs-sm); }
 .kicker strong { color: var(--text); font-weight: 600; }
 .kicker-sep { color: var(--line-strong); margin: 0 .5em; }
@@ -399,7 +396,6 @@ main:focus { outline: none; }
 .feature-alt .feature-visual { align-self: center; }
 .feature-alt .layers-out { margin-top: 0; padding-top: 0; }
 .hero-copy > .kicker { margin-top: 0; }
-.hero-copy > .status { margin-top: var(--s4); }
 @media (max-width: 47.99em) { .metric dd { display: none; } .metric { padding-block: var(--s4); } }
 
 /* ── accent + interaction pass ─────────────────────── */

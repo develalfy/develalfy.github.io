@@ -7,17 +7,13 @@ person:
   initials: AE
   role: Senior Backend Engineer
   focus: Production AI Systems
-  status: Open to senior backend & AI roles
   email: iam@develalfy.me
   github: develalfy
   linkedin: develalfy
   cv_pdf: /Alfy_Backend_Developer_CV.pdf
   cv_name: Ashraf-Elalfi-Senior-Backend-Engineer-CV.pdf
-  location_short: Kuala Lumpur (on-site/hybrid) · Cairo (remote, UTC+2)
-  location: >-
-    On-site or hybrid in Kuala Lumpur, Malaysia. Remote from Cairo, Egypt
-    (UTC+2) with 4+ hours of overlap with US Eastern, as a contractor or
-    through an EOR.
+  location_short: Kuala Lumpur, Malaysia
+  location: Based in Kuala Lumpur, Malaysia.
 
 hero:
   # <span class="nb"> keeps phrases together when the line must wrap.
