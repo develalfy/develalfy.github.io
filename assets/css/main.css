@@ -442,3 +442,47 @@ main:focus { outline: none; }
 .eyebrow span { white-space: nowrap; }
 .nav a[aria-current="page"]::after { content: ""; display: block; height: 1px; margin-top: 2px; background: var(--accent); }
 .layers li { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+
+/* ── brand identity: AE mark, blueprint grid, circuit traces ─────────── */
+:root {
+  --grid-line: rgba(129, 140, 248, .07);
+  --blueprint: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+}
+.mark { width: 36px; height: auto; }
+.brand:hover .mark { filter: brightness(1.12); }
+
+/* hero: faint blueprint grid behind the console, fading out */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -3.75rem 0 0;
+  background-image: var(--blueprint); background-size: 32px 32px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 78% 28%, #000 10%, transparent 70%);
+          mask-image: radial-gradient(ellipse 55% 75% at 78% 28%, #000 10%, transparent 70%);
+  pointer-events: none;
+}
+/* hero: circuit traces run in from the left edge and stop just short of the headline (wide screens only) */
+@media (min-width: 85em) {
+  .hero::after {
+    content: ""; position: absolute; z-index: -1; left: 0; top: 4.25rem; height: 150px;
+    width: calc((100% - var(--wrap)) / 2 + var(--gutter) - 1rem);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150' fill='none'%3E%3Cg stroke='%23818cf8' stroke-opacity='.4'%3E%3Cpath d='M0 22H150l22 22h128'/%3E%3Cpath d='M0 82H180l16-16h88'/%3E%3Cpath d='M0 132H140l20-20h140'/%3E%3C/g%3E%3Cg fill='%23818cf8'%3E%3Ccircle cx='62' cy='22' r='2'/%3E%3Ccircle cx='98' cy='82' r='2'/%3E%3Ccircle cx='44' cy='132' r='2'/%3E%3Ccircle cx='297' cy='44' r='2.5'/%3E%3Ccircle cx='281' cy='66' r='2.5'/%3E%3Ccircle cx='297' cy='112' r='2.5'/%3E%3C/g%3E%3C/svg%3E") right center / auto 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* section eyebrows: a short trace with an end node */
+.eyebrow::after {
+  content: ""; width: 64px; height: 9px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='9' fill='none'%3E%3Cpath d='M0 7.5H30l6-6H59' stroke='%23818cf8' stroke-opacity='.5'/%3E%3Ccircle cx='60.5' cy='1.5' r='1.5' fill='%23818cf8'/%3E%3C/svg%3E") no-repeat;
+}
+
+/* diagrams sit on blueprint paper */
+.feature-visual { background-color: var(--bg-sunken); background-image: var(--blueprint); background-size: 20px 20px; background-position: -1px -1px; }
+.flow::before { background: linear-gradient(var(--accent), rgba(129, 140, 248, .15)); }
+.flow-index { background: var(--bg-sunken); }
+.layers li { position: relative; }
+.layers li + li::before { content: ""; position: absolute; left: 1.6rem; top: calc(-1 * var(--s2) - 1px); width: 1px; height: var(--s2); background: rgba(129, 140, 248, .45); }
+.prose .layers li + li::before { content: ""; left: 1.6rem; top: calc(-1 * var(--s2) - 1px); width: 1px; height: var(--s2); background: rgba(129, 140, 248, .45); }
+.arch { background: var(--bg-sunken); }
+
+@media print { .hero::before, .hero::after, .eyebrow::after { display: none; } }
