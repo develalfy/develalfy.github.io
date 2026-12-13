@@ -21,13 +21,12 @@ person:
 
 hero:
   # <span class="nb"> keeps phrases together when the line must wrap.
-  headline_1: <span class="nb">Backend systems</span> at scale.
-  headline_2: <span class="nb">AI agents</span> that <span class="nb">help run them.</span>
+  headline_1: <span class="nb">Carrier billing</span> for <span class="nb">1.5M+ subscribers.</span>
+  headline_2: <span class="nb">AI agents</span> that <span class="nb">help run it.</span>
   lead: >-
-    I own the carrier-billing integrations behind a platform serving 1.5M+
-    active subscribers across 90+ mobile operators, and I build the production
-    AI agents my team uses to catch billing anomalies and review code. 13+
-    years on production backends, mostly PHP.
+    I own the integrations with 90+ mobile operators behind that platform, and
+    I build the production AI agents my team uses to catch billing anomalies
+    and review code. 13+ years on production backends, mostly PHP.
 
 # Strongest four. Each has a one-line context.
 metrics:
@@ -134,7 +133,7 @@ experiences:
         Led the build-out of the automated PHPUnit suite across the platform.
       - >-
         Built AI agent and AI health report and the AI merge-request reviewer,
-        and started the team's AI Agent Skills Hub.
+        and founded the team's AI Agent Skills Hub (see Selected work).
     stack: PHP · Symfony · Doctrine · MySQL · PostgreSQL · RabbitMQ · GitLab CI
 
   - role: Backend Developer & Squad Lead

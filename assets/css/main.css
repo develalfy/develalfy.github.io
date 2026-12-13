@@ -136,7 +136,7 @@ main:focus { outline: none; }
 .hero-copy { container-type: inline-size; }
 .headline { margin-top: var(--s3); font-size: var(--fs-3xl); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
 /* Desktop: each sentence on one line. 7.5cqi keeps the longer line inside the column. */
-@media (min-width: 64em) { .headline { font-size: min(7.5cqi, 3.25rem); } .headline > span { white-space: nowrap; } }
+@media (min-width: 64em) { .headline { font-size: clamp(2.5rem, 7.6cqi, 3.5rem); } }
 .headline > span { display: block; }
 .nb { white-space: nowrap; }
 .headline-2 { color: var(--text-2); }
@@ -397,3 +397,6 @@ main:focus { outline: none; }
 .line { display: block; }
 .feature-alt .feature-visual { align-self: center; }
 .feature-alt .layers-out { margin-top: 0; padding-top: 0; }
+.hero-copy > .kicker { margin-top: 0; }
+.hero-copy > .status { margin-top: var(--s4); }
+@media (max-width: 47.99em) { .metric dd { display: none; } .metric { padding-block: var(--s4); } }
