@@ -3,14 +3,14 @@
 title: Ashraf Elalfi
 title_separator: ' | '
 description: >-
-  Senior Backend Engineer (PHP/Laravel) with 10+ years shipping production
-  systems at scale, including a telecom billing platform serving 1.5M+ active
-  subscribers across 90+ mobile network operators. Builds production AI agents
-  for monitoring, code review and team knowledge.
-tagline: Senior Backend Engineer. AI Automation Builder.
+  Ashraf Elalfi (develalfy), Senior Backend Engineer. 12+ years of PHP
+  backends, carrier billing for 1.5M+ subscribers across 90+ mobile
+  operators, and production AI agents for anomaly detection and code review.
+tagline: Senior Backend Engineer · Production AI Systems
 author:
   name: Ashraf Elalfi
   email: iam@develalfy.me
+  twitter: develalfy
 baseurl: '/'
 url: 'https://develalfy.me'
 lang: en
@@ -19,9 +19,6 @@ permalink: /:title/
 
 markdown: kramdown
 highlighter: rouge
-compress_html: true
-sass:
-  style: compressed
 
 plugins:
   - jekyll-seo-tag
@@ -29,6 +26,15 @@ plugins:
 
 # Social / SEO
 logo: /assets/images/og.png
+image: /assets/images/og.png
+
+defaults:
+  - scope: { path: '' }
+    values: { image: /assets/images/og.png }
+  - scope: { path: stores }
+    values: { sitemap: false }
+
+exclude: [README.md, .github, .idea]
 twitter:
   username: develalfy
   card: summary_large_image
@@ -37,4 +43,4 @@ social:
   links:
     - https://github.com/develalfy
     - https://linkedin.com/in/develalfy
-    - https://twitter.com/develalfy
+    - https://x.com/develalfy

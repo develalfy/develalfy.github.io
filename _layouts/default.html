@@ -1,138 +1,97 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
   <meta name="color-scheme" content="dark">
+  <script>document.documentElement.className = 'js'</script>
 
-  <!-- Favicons -->
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/Geist-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 
-  <!-- Fonts: Inter + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-
-  <!-- Jekyll SEO tag emits title, description, canonical, og:*, twitter:*, WebSite JSON-LD -->
   {%- seo -%}
-
-  <!-- OG image dimensions + alt (jekyll-seo-tag doesn't emit these) -->
-  <meta property="og:image" content="{{ site.url }}{{ '/assets/images/og.png' | relative_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ site.title }} — {{ site.tagline }}">
-  <meta name="twitter:image" content="{{ site.url }}{{ '/assets/images/og.png' | relative_url }}">
-
-  <!-- Explicit robots -->
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="googlebot" content="index, follow">
-
-  <!-- Override jekyll-seo-tag defaults for a personal profile site -->
-  <meta property="og:type" content="profile">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Person JSON-LD: overrides jekyll-seo-tag's WebSite for a personal site -->
-  {%- assign p = site.data.data.sidebar -%}
+  <meta property="og:image:alt" content="{{ site.title }}, {{ site.tagline }}">
+  {%- assign p = site.data.data.person %}
+  {%- if page.url == '/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "{{ site.title }}",
-    "givenName": "Ashraf",
-    "familyName": "Elalfi",
-    "alternateName": "develalfy",
-    "url": "{{ site.url }}",
-    "image": "{{ site.url }}{{ '/assets/images/og.png' | relative_url }}",
-    "jobTitle": "Senior Backend Engineer",
-    "description": "{{ site.description | escape }}",
-    "email": "mailto:{{ p.email }}",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kuala Lumpur",
-      "addressCountry": "MY"
-    },
-    "knowsAbout": [
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "PostgreSQL",
-      "AWS",
-      "Docker",
-      "RabbitMQ",
-      "Redis",
-      "n8n",
-      "AI automation",
-      "CI/CD",
-      "system design"
-    ],
-    "hasOccupation": {
-      "@type": "Occupation",
-      "name": "Senior Backend Engineer",
-      "occupationLocation": {
-        "@type": "City",
-        "name": "Cairo"
-      },
-      "skills": "PHP, Laravel, MySQL, PostgreSQL, AWS, Docker, RabbitMQ, Redis"
-    },
-    "sameAs": [
-      "https://github.com/{{ p.github }}",
-      "https://linkedin.com/in/{{ p.linkedin }}",
-      "https://twitter.com/{{ p.twitter | remove: '@' }}"
-    ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Misr Higher Institute for Engineering and Technology"
+    "@type": "ProfilePage",
+    "url": "{{ site.url }}/",
+    "dateModified": "{{ site.time | date_to_xmlschema }}",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": "{{ p.name }}",
+      "alternateName": "{{ p.handle }}",
+      "url": "{{ site.url }}/",
+      "image": "{{ site.url }}/assets/images/og.png",
+      "jobTitle": "{{ p.role }}",
+      "description": "{{ site.description | escape }}",
+      "email": "mailto:{{ p.email }}",
+      "worksFor": { "@type": "Organization", "name": "Sam Media" },
+      "homeLocation": { "@type": "Place", "name": "Kuala Lumpur, Malaysia" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "{{ site.data.data.education.school }}" },
+      "knowsAbout": ["PHP", "Laravel", "Symfony", "Backend engineering", "Carrier billing", "MySQL", "PostgreSQL", "RabbitMQ", "AI agents", "LLM code review", "Engineering automation", "PHPUnit"],
+      "sameAs": [
+        "https://github.com/{{ p.github }}",
+        "https://www.linkedin.com/in/{{ p.linkedin }}/",
+        "https://x.com/{{ p.twitter }}"
+      ]
     }
   }
   </script>
+  {%- endif %}
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="{{ '/' | relative_url }}" class="brand" aria-label="Ashraf Elalfi — home">
-        <span class="brand-mark">{{ p.initials }}</span>
+    <div class="wrap header-inner">
+      <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ p.name }}, home">
+        {% include monogram.svg %}
         <span class="brand-name">{{ p.name }}</span>
-        <span class="brand-status"><span class="dot"></span>{{ p.status }}</span>
       </a>
-      <nav class="header-nav" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#ai">AI Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="header-cta">
-        <a class="btn btn-ghost" href="https://github.com/{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary" href="mailto:{{ p.email }}">Hire me</a>
-      </div>
+      {%- capture nav %}
+        <a href="{{ '/#work' | relative_url }}" data-nav="work">Work</a>
+        <a href="{{ '/#experience' | relative_url }}" data-nav="experience">Experience</a>
+        <a href="{{ '/#expertise' | relative_url }}" data-nav="expertise">Expertise</a>
+        <a href="{{ '/#contact' | relative_url }}" data-nav="contact">Contact</a>
+      {%- endcapture %}
+      <nav class="nav" aria-label="Primary">{{ nav }}</nav>
+      <a class="btn btn-sm btn-primary header-cta" href="mailto:{{ p.email }}">Email me</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          {{ nav }}
+          <a href="mailto:{{ p.email }}">Email me</a>
+          <a href="{{ p.cv_pdf | relative_url }}">Download CV</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="muted">© {{ site.time | date: '%Y' }} {{ p.name }}</span>
-        <span class="muted mono">~/kuala-lumpur</span>
-      </div>
-      <div class="footer-right">
-        <a href="https://linkedin.com/in/{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-        <span class="sep">·</span>
-        <a href="https://twitter.com/{{ p.twitter | remove: '@' }}" target="_blank" rel="noopener">Twitter</a>
-        <span class="sep">·</span>
-        <a href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>
-      </div>
+    <div class="wrap footer-inner">
+      <p class="mono muted">© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/{{ p.github }}" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}/" rel="me">LinkedIn</a></li>
+        <li><a href="https://x.com/{{ p.twitter }}" rel="me">X</a></li>
+        <li><a href="{{ p.cv_pdf | relative_url }}">CV (PDF)</a></li>
+      </ul>
     </div>
   </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

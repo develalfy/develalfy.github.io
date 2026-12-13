@@ -1,0 +1,111 @@
+---
+layout: default
+title: "AI agent + AI health report: a production AI agent for carrier billing"
+description: "Case study: a read-only AI agent in Slack that ranks billing anomalies every night, tags the country owner and tracks each finding until it is closed."
+permalink: /work/samurai/
+---
+{%- assign f = site.data.data.featured -%}
+<article class="case">
+  <div class="wrap">
+    <a class="case-back" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
+    <p class="eyebrow mono"><span>Case study</span> {{ f.kind }}</p>
+    <h1>An AI agent that reads production data and gives every anomaly an owner.</h1>
+    <p class="case-lead">{{ f.summary }}</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Designed and built it</dd></div>
+      <div><dt>Where</dt><dd>Sam Media</dd></div>
+      <div><dt>Status</dt><dd>In production, runs nightly</dd></div>
+      <div><dt>Stack</dt><dd>{{ f.stack | join: ', ' }}</dd></div>
+    </dl>
+
+    <section class="case-section" aria-labelledby="c-context">
+      <h2 id="c-context">Context</h2>
+      <div class="prose">
+        <p>The platform bills <strong>1.5M+ active subscribers</strong> through <strong>90+ mobile operators</strong>. Each operator has its own integration and its own failure modes: renewals that stop, callbacks that error, opt-outs that spike. Each country has an owner who has to act when that happens.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-problem">
+      <h2 id="c-problem">Problem</h2>
+      <div class="prose">
+        <p>{{ f.problem }}</p>
+        <p>The data to catch these problems already existed, spread across databases, a warehouse, logs, error tracking and dashboards. What was missing was someone reading all of it every day and making sure each finding reached a person.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-built">
+      <h2 id="c-built">What I built</h2>
+      <div class="prose">
+        <p>AI agent is one agent with three jobs, all in Slack:</p>
+        <ul>
+          <li><strong>AI health report.</strong> A nightly report in <code>#health-report</code>, ranked red, orange and yellow. Red and orange findings tag the responsible country owner, and the agent tracks the owner's status reply until the finding is closed.</li>
+          <li><strong>Alert replies.</strong> When a Grafana alert fires, it replies in the thread with a two-line next step.</li>
+          <li><strong>Team questions.</strong> Engineering, QA and Customer Care ask questions in plain language and get answers from production data.</li>
+        </ul>
+        <div class="arch-wrap" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens"><svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-t arch-d">
+          <title id="arch-t">Architecture</title>
+          <desc id="arch-d">Seven data sources connect with read-only access to the AI agent agent, which posts to Slack: the nightly anomaly report, alert replies and answers to team questions. Country owners reply in Slack and the agent tracks their status.</desc>
+          <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4a4a55"/></marker></defs>
+          <g font-size="11" fill="#b4b4bd">
+            <text x="24" y="30" fill="#8a8a95" font-size="10" letter-spacing="1">SOURCES</text>
+            <g fill="none" stroke="#2c2c33"><rect x="24" y="42" width="150" height="26" rx="5"/><rect x="24" y="74" width="150" height="26" rx="5"/><rect x="24" y="106" width="150" height="26" rx="5"/><rect x="24" y="138" width="150" height="26" rx="5"/><rect x="24" y="170" width="150" height="26" rx="5"/><rect x="24" y="202" width="150" height="26" rx="5"/><rect x="24" y="234" width="150" height="26" rx="5"/></g>
+            <text x="38" y="59">MySQL</text><text x="38" y="91">PostgreSQL</text><text x="38" y="123">Redshift</text><text x="38" y="155">Central logs</text><text x="38" y="187">Sentry</text><text x="38" y="219">Grafana</text><text x="38" y="251">Notion</text>
+            <rect x="206" y="42" width="1" height="218" fill="#8f8cff" opacity=".6"/>
+            <text x="216" y="152" fill="#8f8cff" font-size="10" letter-spacing="1">READ-ONLY</text>
+            <path d="M174 151 H300" stroke="#4a4a55" marker-end="url(#ar)"/>
+            <rect x="304" y="104" width="150" height="94" rx="8" fill="#141418" stroke="#8f8cff"/>
+            <text x="320" y="132" fill="#ededf0" font-size="13">AI agent</text>
+            <text x="320" y="152">LLM agent (Claude)</text>
+            <text x="320" y="170" fill="#8a8a95">compare · rank</text>
+            <text x="320" y="186" fill="#8a8a95">assign · track</text>
+            <path d="M454 151 H520" stroke="#4a4a55" marker-end="url(#ar)"/>
+            <text x="532" y="30" fill="#8a8a95" font-size="10" letter-spacing="1">SLACK</text>
+            <g fill="none" stroke="#2c2c33"><rect x="524" y="62" width="176" height="44" rx="5"/><rect x="524" y="129" width="176" height="44" rx="5"/><rect x="524" y="196" width="176" height="44" rx="5"/></g>
+            <text x="538" y="81" fill="#ededf0">#health-report</text><text x="538" y="97" fill="#8a8a95">nightly ranked report</text>
+            <text x="538" y="148" fill="#ededf0">Alert threads</text><text x="538" y="164" fill="#8a8a95">two-line next step</text>
+            <text x="538" y="215" fill="#ededf0">Team questions</text><text x="538" y="231" fill="#8a8a95">Eng · QA · Care</text>
+            <text x="524" y="268" fill="#5fd39a">owner reply → status tracked</text>
+          </g>
+        </svg></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-decisions">
+      <h2 id="c-decisions">Design decisions</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Read-only access everywhere.</strong> The agent can read every source and write to none of them. A wrong answer costs a Slack message, not a billing incident.</li>
+          <li><strong>Severity, not volume.</strong> A ranked red / orange / yellow report instead of one alert per metric. Owners see what matters first.</li>
+          <li><strong>A named owner for every serious finding.</strong> Red and orange findings tag the country owner. The finding stays open until that person replies with a status.</li>
+          <li><strong>Work where the team already works.</strong> Reports, alert replies and questions all live in Slack threads, so there is no new tool to adopt.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-sample">
+      <h2 id="c-sample">Sample report</h2>
+      <div>
+        <figure class="slack" aria-label="Simulated AI health report report with synthetic data">
+          <div class="slack-head"><strong>AI agent</strong><span class="dim mono">scheduled report</span></div>
+          <p class="muted">Nightly report · 3 findings</p>
+          <ol>
+            <li><span class="sev red">RED</span><span>operator-17: renewals down 84% against its usual level<span class="sub">@owner-a · investigating</span></span></li>
+            <li><span class="sev orange">ORANGE</span><span>operator-04: callback errors up 6×<span class="sub">@owner-b · awaiting reply</span></span></li>
+            <li><span class="sev yellow">YELLOW</span><span>operator-52: opt-outs up 18%<span class="sub">watch only</span></span></li>
+          </ol>
+        </figure>
+        <p class="note">Simulated. Operators, owners and numbers are synthetic; no production data is shown.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-outcome">
+      <h2 id="c-outcome">Outcome</h2>
+      <div class="prose">
+        <p>{{ f.outcome }} Its alert replies were checked against real alerts.</p>
+        <p>The system is proprietary, so this page describes it without internal names, identifiers or numbers.</p>
+        <p><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </div>
+</article>
+<div class="section"></div>
