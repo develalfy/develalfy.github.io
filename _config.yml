@@ -3,9 +3,9 @@
 title: Ashraf Elalfi
 title_separator: ' | '
 description: >-
-  Ashraf Elalfi (develalfy), Senior Backend Engineer. 13+ years of PHP
-  backends, carrier billing for 1.5M+ subscribers across 90+ mobile
-  operators, and production AI agents for anomaly detection and code review.
+  Ashraf Elalfi (develalfy), Senior Backend Engineer with 13+ years of
+  experience: high-availability carrier-billing systems at Sam Media and
+  production AI agents with human oversight.
 tagline: Senior Backend Engineer · Production AI Systems
 author:
   name: Ashraf Elalfi
@@ -22,6 +22,7 @@ highlighter: rouge
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Social / SEO
 logo: /assets/images/og.png

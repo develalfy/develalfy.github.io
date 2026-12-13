@@ -1,0 +1,161 @@
+---
+layout: default
+title: "A production AI operations agent for a carrier-billing platform"
+description: "Case study: a least-privilege LLM agent that reviews billing health on a schedule, ranks findings by severity and gives each serious one a named owner."
+permalink: /work/ai-operations-agent/
+redirect_from: /work/samurai/
+---
+{%- assign f = site.data.data.featured -%}
+{%- assign words = page.content | strip_html | number_of_words | plus: 199 -%}{%- assign mins = words | divided_by: 200 -%}
+<article class="case">
+  <div class="wrap">
+    <a class="case-back" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
+    <p class="eyebrow mono"><span>Case study</span> {{ f.kind }}</p>
+    <h1>An AI agent that reads operational data and gives every serious finding an owner.</h1>
+    <p class="case-lead">{{ f.summary }}</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Designed and built it</dd></div>
+      <div><dt>Where</dt><dd>Sam Media</dd></div>
+      <div><dt>Status</dt><dd>In production</dd></div>
+      <div><dt>Stack</dt><dd>{{ f.stack | join: ', ' }}</dd></div>
+      <div><dt>Reading time</dt><dd>{{ mins }} min</dd></div>
+    </dl>
+
+    <section class="case-outcomes" aria-labelledby="k-outcomes">
+      <h2 id="k-outcomes" class="mini-head mono">Key outcomes</h2>
+      <ul class="outcomes">
+        <li><strong>In production.</strong> A severity-ranked report on billing health, on a schedule.</li>
+        <li><strong>An owner for every serious finding.</strong> High-severity findings name a person and are tracked until closed.</li>
+        <li><strong>Least privilege by design.</strong> The agent can read what it needs and change nothing.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="On this page">
+      <h2 class="mini-head mono">On this page</h2>
+      <ul>
+        <li><a href="#c-context">Context</a></li>
+        <li><a href="#c-built">What I built</a></li>
+        <li><a href="#c-how">How a run works</a></li>
+        <li><a href="#c-decisions">Decisions &amp; trade-offs</a></li>
+        <li><a href="#c-sample">Sample report</a></li>
+      </ul>
+    </nav>
+
+    <section class="case-section" aria-labelledby="c-context">
+      <h2 id="c-context">Context</h2>
+      <div class="prose">
+        <p>Sam Media serves more than <strong>1.5 million subscribers</strong> on <strong>90 mobile network operators</strong> in 46 countries (its public figures). In carrier billing, problems rarely look like outages. A drop in renewals or a rise in failed callbacks for one operator costs money quietly until someone notices.</p>
+        <p>{{ f.problem }} The signals already existed across operational systems. What was missing was something that looked at them regularly and made sure each finding reached a person.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-built">
+      <h2 id="c-built">What I built</h2>
+      <div class="prose">
+        <p>One agent with three jobs, all where the team already works:</p>
+        <ul>
+          <li><strong>Scheduled health report.</strong> Findings ranked red, orange and yellow. Serious findings name the responsible owner, and the agent follows their status until the finding is closed.</li>
+          <li><strong>Incident context.</strong> When something fires, it adds context and a suggested next step for the engineer on it.</li>
+          <li><strong>Team questions.</strong> Engineering, QA and Customer Care ask in plain language and get answers grounded in operational data.</li>
+        </ul>
+        <section class="arch-wrap" tabindex="0" aria-label="Illustrative architecture diagram, scrolls sideways on small screens"><svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-t arch-d">
+          <title id="arch-t">Illustrative architecture</title>
+          <desc id="arch-d">Illustrative, simplified. Operational data sources connect with read-only access to an LLM agent, which posts a ranked report, incident context and answers to team questions. Owners reply and the agent tracks their status.</desc>
+          <defs><pattern id="bp" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#818cf8" stroke-opacity=".07"/></pattern></defs>
+          <rect width="720" height="300" fill="url(#bp)"/>
+          <g font-size="11" fill="#c2c2ca">
+            <text x="24" y="30" fill="#9d9da8" font-size="10" letter-spacing="1">OPERATIONAL DATA</text>
+            <g fill="#0f0f12" stroke="#2c2c33"><rect x="24" y="58" width="150" height="26" rx="5"/><rect x="24" y="94" width="150" height="26" rx="5"/><rect x="24" y="130" width="150" height="26" rx="5"/><rect x="24" y="166" width="150" height="26" rx="5"/><rect x="24" y="202" width="150" height="26" rx="5"/></g>
+            <text x="38" y="75">Databases</text><text x="38" y="111">Analytics store</text><text x="38" y="147">Logs</text><text x="38" y="183">Error tracking</text><text x="38" y="219">Dashboards</text>
+            <g fill="none" stroke="#818cf8" stroke-opacity=".45"><path d="M174 71H206"/><path d="M174 107H206"/><path d="M174 143H206"/><path d="M174 179H206"/><path d="M174 215H206"/><path d="M206 71V215"/><path d="M206 151H304"/><path d="M454 151H490"/><path d="M490 84H524"/><path d="M490 151H524"/><path d="M490 218H524"/><path d="M490 84V218"/></g>
+            <g fill="#818cf8"><circle cx="206" cy="71" r="2.2"/><circle cx="206" cy="107" r="2.2"/><circle cx="206" cy="143" r="2.2"/><circle cx="206" cy="179" r="2.2"/><circle cx="206" cy="215" r="2.2"/><circle cx="304" cy="151" r="2.5"/><circle cx="490" cy="151" r="2.2"/><circle cx="524" cy="84" r="2.5"/><circle cx="524" cy="151" r="2.5"/><circle cx="524" cy="218" r="2.5"/></g>
+            <text x="214" y="176" fill="#818cf8" font-size="10" letter-spacing="1">READ-ONLY</text>
+            <rect x="304" y="104" width="150" height="94" rx="8" fill="#141418" stroke="#818cf8"/>
+            <text x="320" y="132" fill="#ededf0" font-size="13">Agent</text>
+            <text x="320" y="152">LLM, least privilege</text>
+            <text x="320" y="170" fill="#9d9da8">investigate · rank</text>
+            <text x="320" y="186" fill="#9d9da8">assign · track</text>
+            <text x="532" y="30" fill="#9d9da8" font-size="10" letter-spacing="1">TEAM</text>
+            <g fill="#0f0f12" stroke="#2c2c33"><rect x="524" y="62" width="176" height="44" rx="5"/><rect x="524" y="129" width="176" height="44" rx="5"/><rect x="524" y="196" width="176" height="44" rx="5"/></g>
+            <text x="538" y="81" fill="#ededf0">Health report</text><text x="538" y="97" fill="#9d9da8">scheduled, ranked</text>
+            <text x="538" y="148" fill="#ededf0">Incident context</text><text x="538" y="164" fill="#9d9da8">suggested next step</text>
+            <text x="538" y="215" fill="#ededf0">Team questions</text><text x="538" y="231" fill="#9d9da8">Eng · QA · Care</text>
+            <text x="524" y="268" fill="#5fd39a">owner reply → status tracked</text>
+            <text x="24" y="288" fill="#9d9da8" font-size="10">Illustrative and simplified, not the production architecture.</text>
+          </g>
+        </svg></section>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-how">
+      <h2 id="c-how">How a run works</h2>
+      <div class="prose">
+        <ol class="steps">
+          <li><strong>Read.</strong> On a schedule, the agent queries operational data with read-only access.</li>
+          <li><strong>Investigate.</strong> It compares current billing behaviour with recent history and looks for what changed.</li>
+          <li><strong>Rank.</strong> Findings are graded red, orange or yellow, so the most expensive problem is read first.</li>
+          <li><strong>Assign.</strong> Serious findings name the responsible owner.</li>
+          <li><strong>Track.</strong> Owners reply in the thread, and the status of each finding is followed until it is closed.</li>
+        </ol>
+        <div class="split-table">
+          <div>
+            <h3 class="mini-head mono">Fixed by code and access control</h3>
+            <ul>
+              <li>When it runs</li>
+              <li>What it can read, and that it can write nothing</li>
+              <li>Where the report goes</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mini-head mono">Left to the model</h3>
+            <ul>
+              <li>Which questions to ask of the data</li>
+              <li>Writing each finding and next step in plain language</li>
+            </ul>
+          </div>
+        </div>
+        <p>Deciding what to do about a finding is always left to people.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-decisions">
+      <h2 id="c-decisions">Engineering decisions and trade-offs</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Least privilege, people in the loop</h3>
+          <p>The agent can read what it needs and change nothing, so it cannot alter production. That does not make a wrong answer harmless: a wrong finding can still send someone in the wrong direction. That is why findings go to a named owner who checks them before anyone acts.</p>
+          <p class="trade"><span class="mono">Trade-off</span> It can suggest a fix but never apply one. People stay responsible for every change in production.</p>
+        </div>
+        <div class="decision">
+          <h3>Severity and an owner, not more alerts</h3>
+          <p>One ranked report instead of one alert per metric. Serious findings name an owner and stay open until that person replies.</p>
+          <p class="trade"><span class="mono">Trade-off</span> A scheduled report is not real-time. Fast failures stay with the existing alerting, where the agent adds context.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-sample">
+      <h2 id="c-sample">Sample report</h2>
+      <div>
+        <figure class="slack" aria-label="Illustrative report with synthetic data">
+          <div class="slack-head"><strong>Agent</strong><span class="dim mono">scheduled report</span></div>
+          <p class="muted">3 findings · details in thread</p>
+          <ol>
+            <li><span class="sev red">RED</span><span>operator-17: renewals down 84%<span class="sub">@owner-a · investigating</span></span></li>
+            <li><span class="sev orange">ORANGE</span><span>operator-04: callback errors up 6×<span class="sub">@owner-b · awaiting reply</span></span></li>
+            <li><span class="sev yellow">YELLOW</span><span>operator-52: opt-outs up 18%<span class="sub">watch only</span></span></li>
+          </ol>
+        </figure>
+        <p class="note">Illustrative. Operators, owners and numbers are synthetic; no production data is shown.</p>
+      </div>
+    </section>
+
+    <p class="note case-note">The system is proprietary, so this page describes it at a high level, without internal names, data sources, schedules or numbers.</p>
+    <a class="next-case" href="{{ '/work/carrier-billing/' | relative_url }}">
+      <span class="mini-head mono">Next case study</span>
+      <span class="next-title">Keeping money correct on a carrier-billing platform <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="case-ask"><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
+  </div>
+</article>
+<div class="section"></div>

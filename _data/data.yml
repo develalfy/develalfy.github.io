@@ -24,54 +24,51 @@ hero:
   headline_1: <span class="nb">Backend systems</span> <span class="nb">at scale.</span>
   headline_2: <span class="nb">AI agents</span> <span class="nb">in production.</span>
   lead: >-
-    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience. I build
-    high-availability systems serving 1.5M+ subscribers across 90+ mobile
-    operators, and AI agents that help engineering teams run them.
+    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience. At Sam
+    Media I work on the high-availability carrier-billing platform behind its
+    1.5M+ subscribers, and I build AI agents that help engineering teams run it.
 
-# Strongest four. Each has a one-line context.
+# Company figures are Sam Media's own public numbers (sam-media.com/about-us).
 metrics:
-  - value: 1.5M+
-    label: active subscribers
-    context: on the billing platform
-  - value: 90+
-    label: mobile operators
-    context: carrier integrations I own
-  - value: PHPUnit
-    label: automated test suite
-    context: built on a live platform
   - value: 13+
     label: years in production
     context: PHP backends since 2013
+  - value: 1.5M+
+    label: subscribers
+    context: Sam Media, public figure
+  - value: "90"
+    label: mobile operators
+    context: in 46 countries, Sam Media
+  - value: CSD®
+    label: Certified Scrum Developer
+    context: Scrum Alliance credential
 
 # ── Selected work ─────────────────────────────────────────────
 featured:
-  name: AI agent + AI health report
+  name: AI operations agent
   kind: Production AI agent · Sam Media · proprietary
   summary: >-
-    A read-only AI agent in Slack for a carrier-billing platform. Every night
-    it ranks billing anomalies by severity, tags the country owner, and tracks
-    each one until it is closed.
+    An LLM agent that reviews billing health on a schedule, ranks what it finds
+    by severity and gives each serious finding a named owner.
   problem: >-
-    Billing anomalies across 90+ operators had to be spotted across many
-    separate tools, and each finding needed a clear owner.
+    Billing signals were spread across many tools, and a finding without an
+    owner is easy to miss.
   built: >-
-    An agent with read-only access to MySQL, PostgreSQL, Redshift, central
-    logs, Sentry, Grafana and Notion. It posts a nightly red / orange / yellow
-    report, answers Grafana alerts with a two-line next step, and answers
-    Engineering, QA and Customer Care questions in Slack.
+    A least-privilege agent that reads operational data, writes a ranked
+    report for the team, and answers engineers' questions in plain language.
   outcome: >-
-    Runs in production every night. Every red or orange finding gets a named
-    owner and a tracked status.
-  stack: [Claude, Slack, MySQL, PostgreSQL, Redshift, Sentry, Grafana]
+    In production. High-severity findings get a named owner and a tracked
+    status.
+  stack: [LLM, SQL, Slack]
   flow:
     - step: Read
-      detail: 7 sources, read-only
-    - step: Analyse
-      detail: logs, databases, errors
+      detail: least privilege, read-only
+    - step: Investigate
+      detail: compare with recent history
     - step: Rank
-      detail: red · orange · yellow
+      detail: by severity
     - step: Assign
-      detail: tag the country owner
+      detail: a named owner
     - step: Track
       detail: until closed
 
@@ -79,21 +76,21 @@ billing:
   name: Billing reliability on a carrier platform
   kind: Backend · Sam Media · proprietary
   summary: >-
-    I own the integrations with 90+ mobile network operators on a
-    high-availability PHP and RabbitMQ platform that bills 1.5M+ active
-    subscribers. The work is keeping money correct: no double charges,
-    healthy queues, and tests that make change safe.
+    Carrier-billing integrations on a high-availability PHP and RabbitMQ
+    platform. The work is keeping money correct: idempotent subscription
+    flows, reliable asynchronous processing, and tests that make change safe.
   points:
-    - title: Duplicate subscriptions
+    - title: Idempotency and concurrency
       detail: >-
-        Cleaned up live duplicate subscriptions on a payment gateway and
-        blocked new ones with three independent layers of prevention.
+        Designed layered duplicate-subscription prevention: an application
+        guard, a model-level lock and a database unique constraint.
     - title: Asynchronous processing
       detail: >-
-        Improved the reliability of the asynchronous billing flow.
-    - title: Testing from zero
+        Improved the reliability of queue-based billing workflows on RabbitMQ.
+    - title: Automated testing
       detail: >-
-        PHPUnit across the platform's architectural layers.
+        Led the build-out of the PHPUnit suite across the platform, so billing
+        logic can change safely.
   stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL, PHPUnit]
   layers:
     - name: Application guard
@@ -107,15 +104,15 @@ projects:
   - name: AI merge-request reviewer
     kind: AI in CI · Sam Media
     summary: >-
-      A review bot on n8n and GitLab CI. Every merge request gets an automated
-      first-pass review with inline comments that flag likely bugs.
-    stack: [n8n, GitLab CI, LLM]
+      An LLM review step in the CI pipeline. Every merge request gets an
+      automated first pass with inline comments, before human review.
+    stack: [GitLab CI, LLM]
   - name: AI Agent Skills Hub
     kind: Team enablement · Sam Media
     summary: >-
-      I founded an internal hub of agent skills for Claude Code, Cursor and
-      OpenCode. The team grew it to 7 contributed skills, covering PHPUnit
-      generation, PHP upgrades and production log investigation.
+      I founded a shared library of agent skills for Claude Code, Cursor and
+      OpenCode. The team grew it to seven contributed skills, from test
+      generation to PHP upgrades and log investigation.
     stack: [Claude Code, Cursor, OpenCode]
 
 # ── Experience ───────────────────────────────────────────────
@@ -126,14 +123,15 @@ experiences:
     time: 2022 — Present
     highlights:
       - >-
-        Own carrier integrations with 90+ mobile network operators on a
-        high-availability PHP and RabbitMQ billing platform serving 1.5M+
-        active subscribers.
+        Work on carrier-billing integrations for a high-availability PHP and
+        RabbitMQ platform; Sam Media serves 1.5M+ subscribers on 90 mobile
+        operators.
       - >-
-        Led the build-out of the automated PHPUnit suite across the platform.
+        Designed layered duplicate-subscription prevention and led the
+        build-out of the platform's automated PHPUnit suite.
       - >-
-        Built AI agent and AI health report and the AI merge-request reviewer,
-        and founded the team's AI Agent Skills Hub (see Selected work).
+        Built the team's production AI operations agent and AI merge-request
+        reviewer, and founded its AI Agent Skills Hub (see Selected work).
     stack: PHP · Symfony · Doctrine · MySQL · PostgreSQL · RabbitMQ · GitLab CI
 
   - role: Backend Developer & Squad Lead
@@ -145,10 +143,11 @@ experiences:
         Led a cross-functional squad of 4–5 engineers (backend, frontend, QA,
         UI/UX) on a large investment management platform.
       - >-
-        Introduced PHPUnit and set the team's testing and
-        code review standards.
+        Introduced PHPUnit and Mockery, and set the team's testing and code
+        review standards.
       - >-
-        Built CI/CD on Azure DevOps that moved the team to daily releases.
+        Built the team's CI/CD pipeline on Azure DevOps, replacing manual
+        deployment steps.
     stack: Laravel · MySQL · PHPUnit · Mockery · Azure DevOps
 
   - role: Backend Developer
@@ -157,8 +156,8 @@ experiences:
     time: 2017 — 2018
     highlights:
       - >-
-        Shipped 10+ production apps for clients including AXA, Go Bus and
-        Mountain View, owning the Laravel backends.
+        Owned Laravel backends for client products across e-commerce, transport
+        and marketplaces.
       - >-
         Integrated payment gateways and third-party APIs end to end.
     stack: Laravel · PHP · MySQL · AWS · Docker
@@ -188,7 +187,7 @@ expertise:
     how: >-
       Carrier billing (DCB), subscription billing, payment gateways and
       mobile operator integrations.
-    tools: 90+ MNO integrations · payment gateways
+    tools: Mobile operator integrations · payment gateways
   - area: Data & messaging
     how: >-
       The stores, queues and caches behind the billing flow, and warehouse
@@ -196,13 +195,13 @@ expertise:
     tools: MySQL · PostgreSQL · Redshift · RabbitMQ · Redis
   - area: AI agents & automation
     how: >-
-      Read-only agents with real data access, LLM review in CI, and agent
+      Least-privilege agents with human oversight, LLM review in CI, and agent
       skills shared across a team.
     tools: Claude · Claude Code · Cursor · n8n · Slack bots
   - area: Testing & quality
     how: >-
-      Test suites built from zero on live codebases, testing standards and
-      code review.
+      Automated test suites on live codebases, testing standards and code
+      review.
     tools: PHPUnit · Mockery
   - area: Infrastructure & observability
     how: >-

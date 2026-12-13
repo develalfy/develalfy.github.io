@@ -27,7 +27,7 @@ layout: default
     <figure class="console" aria-label="Simulated console: examples of tools I built">
       <div class="console-bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="console-title mono">samurai / mr-review</span>
+        <span class="console-title mono">agent / review · illustrative</span>
       </div>
       <!-- Tab roles are added by site.js; without JS only the first demo shows. -->
       <div class="console-tabs">
@@ -36,8 +36,8 @@ layout: default
         <button type="button" id="tab-alert" aria-controls="panel-alert" aria-selected="false" tabindex="-1"><span class="mono dim">03</span> Alert triage</button>
       </div>
       <div class="console-panels">
-<pre class="panel is-active" id="panel-hunt"><code><span class="l" style="--i:0"><b class="p">$</b> samurai hunt --since 24h</span>
-<span class="l" style="--i:1"><b class="ok">✓</b> 7 sources <i>· read-only</i></span>
+<pre class="panel is-active" id="panel-hunt"><code><span class="l" style="--i:0"><b class="p">$</b> agent report --since 24h</span>
+<span class="l" style="--i:1"><b class="ok">✓</b> sources connected <i>· read-only</i></span>
 <span class="l" style="--i:2"><b class="ok">✓</b> logs and databases analysed</span>
 <span class="l" style="--i:3"><b class="ok">✓</b> 3 anomalies ranked</span>
 <span class="l" style="--i:4"> </span>
@@ -47,7 +47,7 @@ layout: default
 <span class="l" style="--i:8"><i>          @owner-b · awaiting reply</i></span>
 <span class="l" style="--i:9"><b class="yellow">●</b> YELLOW  op-52  opt-outs +18%</span>
 <span class="l" style="--i:10"> </span>
-<span class="l" style="--i:11"><b class="ok">✓</b> report posted to Slack</span></code></pre>
+<span class="l" style="--i:11"><b class="ok">✓</b> report posted for the team</span></code></pre>
 <pre class="panel" id="panel-review"><code><span class="l" style="--i:0"><b class="p">$</b> mr-review !142</span>
 <span class="l" style="--i:1"><b class="ok">✓</b> diff loaded <i>· 12 files · +418 −97</i></span>
 <span class="l" style="--i:2"><b class="ok">✓</b> first-pass review complete</span>
@@ -63,17 +63,17 @@ layout: default
 <pre class="panel" id="panel-alert"><code><span class="l" style="--i:0"><b class="red">▲</b> FIRING  callback_latency_p95 &gt; 2s</span>
 <span class="l" style="--i:1"><i>          gateway-b · 02:14 UTC</i></span>
 <span class="l" style="--i:2"> </span>
-<span class="l" style="--i:3"><b class="p">samurai</b> › likely cause</span>
+<span class="l" style="--i:3"><b class="p">agent</b> › likely cause</span>
 <span class="l" style="--i:4">  gateway-b timeouts since 02:10</span>
-<span class="l" style="--i:5"><i>  Sentry: 340 events, 1 signature</i></span>
+<span class="l" style="--i:5"><i>  errors: 340 events, 1 signature</i></span>
 <span class="l" style="--i:6"> </span>
-<span class="l" style="--i:7"><b class="p">samurai</b> › next step</span>
+<span class="l" style="--i:7"><b class="p">agent</b> › next step</span>
 <span class="l" style="--i:8">  check gateway-b status, then the</span>
-<span class="l" style="--i:9">  retry queue depth in Grafana</span>
+<span class="l" style="--i:9">  retry queue depth</span>
 <span class="l" style="--i:10"> </span>
 <span class="l" style="--i:11"><b class="ok">✓</b> next step posted in the thread</span></code></pre>
       </div>
-      <figcaption class="console-note">Simulated runs of tools I built. Synthetic data.</figcaption>
+      <figcaption class="console-note">Illustrative: simulated runs with synthetic data, not production code or output.</figcaption>
     </figure>
 
     <dl class="metrics">
@@ -106,10 +106,10 @@ layout: default
           <div><dt>Outcome</dt><dd>{{ f.outcome }}</dd></div>
         </dl>
         <p class="stack mono">{{ f.stack | join: ' · ' }}</p>
-        <a class="text-link" href="{{ '/work/samurai/' | relative_url }}">Read the case study <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ '/work/ai-operations-agent/' | relative_url }}">Read the case study <span aria-hidden="true">→</span></a>
       </div>
       <figure class="feature-visual">
-        <figcaption class="visual-label mono">Nightly run</figcaption>
+        <figcaption class="visual-label mono">How a run works · illustrative</figcaption>
         <ol class="flow">
           {%- for s in f.flow %}
           <li class="flow-step">
@@ -141,13 +141,13 @@ layout: default
         <a class="text-link" href="{{ '/work/carrier-billing/' | relative_url }}">Read the case study <span aria-hidden="true">→</span></a>
       </div>
       <figure class="feature-visual">
-        <figcaption class="visual-label mono">One duplicate, three chances to stop it</figcaption>
+        <figcaption class="visual-label mono">One duplicate, three chances to stop it · illustrative</figcaption>
         <ol class="layers">
           {%- for l in b.layers %}
           <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
           {%- endfor %}
         </ol>
-        <p class="layers-out mono"><span class="ok">✓</span> existing duplicates cleaned up · new ones blocked</p>
+        <p class="layers-out mono"><span class="ok">✓</span> a duplicate has to pass all three</p>
       </figure>
     </article>
 
@@ -157,10 +157,11 @@ layout: default
         <p class="kind mono">{{ mr.kind }}</p>
         <h3>{{ mr.name }}</h3>
         <p>{{ mr.summary }}</p>
-        <figure class="mini" aria-label="Illustration of an inline review comment, synthetic">
+        <figure class="mini">
 <pre class="mini-diff mono"><span class="dim">40</span>   $status = $payload['status'] ?? null;
 <span class="dim">41</span> <span class="add">+ if ($status-&gt;isFinal()) {</span></pre>
           <div class="mini-comment"><span class="mono">review-bot</span> <code>$status</code> is null when the gateway omits it. Guard before calling <code>isFinal()</code>.</div>
+          <figcaption class="mini-note mono">Illustrative example, not production code</figcaption>
         </figure>
         <p class="stack mono">{{ mr.stack | join: ' · ' }}</p>
       </article>
@@ -170,12 +171,13 @@ layout: default
         <p class="kind mono">{{ hub.kind }}</p>
         <h3>{{ hub.name }}</h3>
         <p>{{ hub.summary }}</p>
-        <figure class="mini" aria-label="Illustration of the skills hub layout">
+        <figure class="mini">
 <pre class="mini-tree mono">skills/
 ├── phpunit-generation/
 ├── php-upgrade/
 ├── prod-log-investigation/
 └── <span class="dim">+ 4 more, contributed by the team</span></pre>
+          <figcaption class="mini-note mono">Illustrative layout</figcaption>
         </figure>
         <p class="stack mono">{{ hub.stack | join: ' · ' }}</p>
       </article>
