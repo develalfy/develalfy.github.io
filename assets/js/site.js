@@ -1,7 +1,18 @@
 // Progressive enhancement only: the page is complete without this file.
 (() => {
   // Console tabs (WAI-ARIA tabs pattern, manual activation on click, arrows move + activate).
-  const tabs = [...document.querySelectorAll('.console [role="tab"]')];
+  // Roles are set here so the no-JS page has no orphan tabpanel.
+  const tabs = [...document.querySelectorAll('.console-tabs button')];
+  const tablist = document.querySelector('.console-tabs');
+  tablist?.setAttribute('role', 'tablist');
+  tablist?.setAttribute('aria-label', 'Demonstrations');
+  tabs.forEach(t => {
+    t.setAttribute('role', 'tab');
+    const panel = document.getElementById(t.getAttribute('aria-controls'));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', t.id);
+    panel.tabIndex = 0;
+  });
   const select = (tab, focus) => {
     tabs.forEach(t => {
       const on = t === tab;
@@ -23,6 +34,7 @@
 
   // Copy email: only shown when the Clipboard API exists.
   const status = document.querySelector('.copy-status');
+  let clearTimer;
   document.querySelectorAll('[data-copy]').forEach(b => {
     if (!navigator.clipboard) return;
     b.hidden = false;
@@ -33,7 +45,8 @@
       } catch {
         status.textContent = `Copy failed. The address is ${b.dataset.copy}`;
       }
-      setTimeout(() => { status.textContent = ''; }, 4000);
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => { status.textContent = ''; }, 4000);
     });
   });
 
@@ -54,6 +67,10 @@
   // Close the mobile menu after picking a link.
   document.querySelectorAll('.menu-panel a').forEach(a =>
     a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  document.addEventListener('keydown', e => {
+    const m = document.querySelector('.menu[open]');
+    if (e.key === 'Escape' && m) { m.open = false; m.querySelector('summary').focus(); }
+  });
 
   // Print the full timeline.
   addEventListener('beforeprint', () => document.querySelectorAll('details.earlier').forEach(d => { d.open = true; }));

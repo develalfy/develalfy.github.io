@@ -13,7 +13,8 @@ person:
   linkedin: develalfy
   twitter: develalfy
   cv_pdf: /Alfy_Backend_Developer_CV.pdf
-  location_short: Kuala Lumpur · Remote from Cairo
+  cv_name: Ashraf-Elalfi-Senior-Backend-Engineer-CV.pdf
+  location_short: Kuala Lumpur (on-site/hybrid) · Cairo (remote, UTC+2)
   location: >-
     On-site or hybrid in Kuala Lumpur, Malaysia. Remote from Cairo, Egypt
     (UTC+2) with 4+ hours of overlap with US Eastern, as a contractor or
@@ -24,10 +25,10 @@ hero:
   headline_1: <span class="nb">Backend systems</span> at scale.
   headline_2: <span class="nb">AI agents</span> that <span class="nb">help run them.</span>
   lead: >-
-    Senior Backend Engineer with 12+ years in PHP. I own carrier-billing
-    integrations for a platform serving 1.5M+ active subscribers across 90+
-    mobile operators, and I build the production AI agents my team uses to
-    catch anomalies and review code.
+    I own the carrier-billing integrations behind a platform serving 1.5M+
+    active subscribers across 90+ mobile operators, and I build the production
+    AI agents my team uses to catch billing anomalies and review code. 10+
+    years on production backends, mostly PHP.
 
 # Strongest four. Each has a one-line context.
 metrics:
@@ -40,9 +41,9 @@ metrics:
   - value: PHPUnit
     label: automated test suite
     context: built on a live platform
-  - value: 12+
+  - value: 10+
     label: years in production
-    context: PHP backends since 2014
+    context: PHP backends since 2013
 
 # ── Selected work ─────────────────────────────────────────────
 featured:
@@ -53,8 +54,8 @@ featured:
     it ranks billing anomalies by severity, tags the country owner, and tracks
     each one until it is closed.
   problem: >-
-    Billing anomalies across 90+ operators were found late, by people reading
-    dashboards by hand, and the follow-up had no clear owner.
+    Billing anomalies across 90+ operators had to be spotted across many
+    separate tools, and each finding needed a clear owner.
   built: >-
     An agent with read-only access to MySQL, PostgreSQL, Redshift, central
     logs, Sentry, Grafana and Notion. It posts a nightly red / orange / yellow
@@ -67,8 +68,8 @@ featured:
   flow:
     - step: Read
       detail: 7 sources, read-only
-    - step: Compare
-      detail: against history
+    - step: Analyse
+      detail: logs, databases, errors
     - step: Rank
       detail: red · orange · yellow
     - step: Assign
@@ -77,20 +78,21 @@ featured:
       detail: until closed
 
 projects:
+  - name: Carrier-billing integration layer
+    kind: Core platform · Sam Media
+    summary: >-
+      I own the integrations with 90+ mobile network operators on a
+      high-availability PHP and RabbitMQ platform serving 1.5M+ active
+      subscribers. Each operator has its own billing API, callbacks and
+      failure modes. I also built the platform's PHPUnit suite from zero:
+      An automated PHPUnit suite across the platform.
+    stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL]
   - name: AI merge-request reviewer
     kind: AI in CI · Sam Media
     summary: >-
-      A review bot on n8n and GitLab CI. Every merge request gets a first-pass
-      review with inline comments that flag likely bugs before a human
-      reviewer opens it.
-    stack: [n8n, GitLab CI, Claude API]
-  - name: AI Agent Skills Hub
-    kind: Internal library · Sam Media
-    summary: >-
-      A shared repository of agent skills for Claude Code, Cursor and
-      OpenCode. I started it; the team has grown it to 7 skills, covering
-      PHPUnit generation, PHP upgrades and production log investigation.
-    stack: [Claude Code, Cursor, OpenCode]
+      A review bot on n8n and GitLab CI. Every merge request gets an automated
+      first-pass review with inline comments that flag likely bugs.
+    stack: [n8n, GitLab CI, LLM]
 
 # ── Experience ───────────────────────────────────────────────
 experiences:
@@ -108,7 +110,7 @@ experiences:
       - >-
         Built AI agent and AI health report and the AI merge-request reviewer,
         and started the team's AI Agent Skills Hub.
-    stack: PHP · Symfony · Doctrine · MySQL · PostgreSQL · RabbitMQ · Redis · AWS · GitLab CI
+    stack: PHP · Symfony · Doctrine · MySQL · PostgreSQL · RabbitMQ · GitLab CI
 
   - role: Backend Developer & Squad Lead
     company: Areeb Group
@@ -135,7 +137,7 @@ experiences:
         Mountain View, owning the Laravel backends.
       - >-
         Integrated payment gateways and third-party APIs end to end.
-    stack: Laravel · PHP · MySQL · PostgreSQL · AWS · Docker
+    stack: Laravel · PHP · MySQL · AWS · Docker
 
 earlier:
   - role: Backend Developer
@@ -157,7 +159,7 @@ expertise:
     how: >-
       High-availability PHP services, from Laravel products to a Symfony and
       Doctrine billing platform.
-    tools: PHP 8 · Laravel · Symfony · Doctrine · REST APIs
+    tools: PHP 8 · Laravel · Symfony · Doctrine
   - area: Billing & integrations
     how: >-
       Carrier billing (DCB), subscription billing, payment gateways and
@@ -170,14 +172,14 @@ expertise:
     tools: MySQL · PostgreSQL · Redshift · RabbitMQ · Redis
   - area: AI agents & automation
     how: >-
-      Read-only agents with real data access, LLM review in CI, and shared
-      agent skills for a team.
+      Read-only agents with real data access, LLM review in CI, and agent
+      skills shared across a team.
     tools: Claude · Claude Code · Cursor · n8n · Slack bots
   - area: Testing & quality
     how: >-
       Test suites built from zero on live codebases, testing standards and
       code review.
-    tools: PHPUnit · Mockery · TDD · SOLID
+    tools: PHPUnit · Mockery
   - area: Infrastructure & observability
     how: >-
       CI/CD pipelines, containerised deploys, and the dashboards and error

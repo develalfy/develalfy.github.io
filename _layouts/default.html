@@ -13,37 +13,43 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 
+  {%- if page.url == '/404.html' %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   {%- seo -%}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ site.title }}, {{ site.tagline }}">
   {%- assign p = site.data.data.person %}
   {%- if page.url == '/' %}
+  {%- capture home %}{{ site.url }}/{% endcapture %}
+  {%- capture person_id %}{{ site.url }}/#person{% endcapture %}
+  {%- capture og %}{{ site.url }}/assets/images/og.png{% endcapture %}
+  {%- capture mail %}mailto:{{ p.email }}{% endcapture %}
+  {%- capture gh %}https://github.com/{{ p.github }}{% endcapture %}
+  {%- capture li %}https://www.linkedin.com/in/{{ p.linkedin }}/{% endcapture %}
+  {%- capture x %}https://x.com/{{ p.twitter }}{% endcapture %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "url": "{{ site.url }}/",
-    "dateModified": "{{ site.time | date_to_xmlschema }}",
+    "url": {{ home | jsonify }},
+    "dateModified": {{ site.time | date_to_xmlschema | jsonify }},
     "mainEntity": {
       "@type": "Person",
-      "@id": "{{ site.url }}/#person",
-      "name": "{{ p.name }}",
-      "alternateName": "{{ p.handle }}",
-      "url": "{{ site.url }}/",
-      "image": "{{ site.url }}/assets/images/og.png",
-      "jobTitle": "{{ p.role }}",
-      "description": "{{ site.description | escape }}",
-      "email": "mailto:{{ p.email }}",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ p.name | jsonify }},
+      "alternateName": {{ p.handle | jsonify }},
+      "url": {{ home | jsonify }},
+      "image": {{ og | jsonify }},
+      "jobTitle": {{ p.role | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "email": {{ mail | jsonify }},
       "worksFor": { "@type": "Organization", "name": "Sam Media" },
       "homeLocation": { "@type": "Place", "name": "Kuala Lumpur, Malaysia" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "{{ site.data.data.education.school }}" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.data.data.education.school | jsonify }} },
       "knowsAbout": ["PHP", "Laravel", "Symfony", "Backend engineering", "Carrier billing", "MySQL", "PostgreSQL", "RabbitMQ", "AI agents", "LLM code review", "Engineering automation", "PHPUnit"],
-      "sameAs": [
-        "https://github.com/{{ p.github }}",
-        "https://www.linkedin.com/in/{{ p.linkedin }}/",
-        "https://x.com/{{ p.twitter }}"
-      ]
+      "sameAs": [{{ gh | jsonify }}, {{ li | jsonify }}, {{ x | jsonify }}]
     }
   }
   </script>
@@ -51,6 +57,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  {%- capture cv_attrs %}href="{{ p.cv_pdf | relative_url }}" download="{{ p.cv_name }}" type="application/pdf"{% endcapture %}
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -65,13 +72,13 @@
         <a href="{{ '/#contact' | relative_url }}" data-nav="contact">Contact</a>
       {%- endcapture %}
       <nav class="nav" aria-label="Primary">{{ nav }}</nav>
-      <a class="btn btn-sm btn-primary header-cta" href="mailto:{{ p.email }}">Email me</a>
+      <a class="btn btn-sm btn-secondary header-cta" href="mailto:{{ p.email }}">Email me</a>
       <details class="menu">
         <summary aria-label="Menu"><span aria-hidden="true"></span></summary>
         <nav class="menu-panel" aria-label="Mobile">
           {{ nav }}
           <a href="mailto:{{ p.email }}">Email me</a>
-          <a href="{{ p.cv_pdf | relative_url }}">Download CV</a>
+          <a {{ cv_attrs }}>Download CV</a>
         </nav>
       </details>
     </div>
@@ -87,8 +94,8 @@
       <ul class="footer-links">
         <li><a href="https://github.com/{{ p.github }}" rel="me">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}/" rel="me">LinkedIn</a></li>
-        <li><a href="https://x.com/{{ p.twitter }}" rel="me">X</a></li>
-        <li><a href="{{ p.cv_pdf | relative_url }}">CV (PDF)</a></li>
+        <li><a href="https://x.com/{{ p.twitter }}" rel="me">X (Twitter)</a></li>
+        <li><a {{ cv_attrs }}>CV (PDF)</a></li>
       </ul>
     </div>
   </footer>
