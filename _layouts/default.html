@@ -65,7 +65,7 @@
         <span class="brand-name">{{ p.name }}</span>
       </a>
       {%- capture nav %}
-        <a href="{{ '/#work' | relative_url }}" data-nav="work">Work</a>
+        <a href="{{ '/#work' | relative_url }}" data-nav="work"{% if page.url contains '/work/' %} aria-current="page"{% endif %}>Work</a>
         <a href="{{ '/#experience' | relative_url }}" data-nav="experience">Experience</a>
         <a href="{{ '/#expertise' | relative_url }}" data-nav="expertise">Expertise</a>
         <a href="{{ '/#contact' | relative_url }}" data-nav="contact">Contact</a>

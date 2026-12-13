@@ -147,7 +147,7 @@ layout: default
           <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
           {%- endfor %}
         </ol>
-        <p class="layers-out mono"><span class="ok">✓</span> a duplicate has to pass all three</p>
+        <p class="layers-out mono"><span class="ok">✓</span> existing duplicates cleaned up · new ones blocked</p>
       </figure>
     </article>
 
@@ -273,7 +273,7 @@ layout: default
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="wrap">
     <p class="eyebrow mono"><span>05</span> Contact</p>
-    <h2 id="contact-title" class="contact-title">Hiring for a backend that moves money, or AI that has to work in production?</h2>
+    <h2 id="contact-title" class="contact-title">Available for senior engineering roles.</h2>
     <p class="contact-lead">{{ p.location }}</p>
     <div class="actions">
       <a class="btn btn-primary" href="mailto:{{ p.email }}">Email {{ p.email }}</a>

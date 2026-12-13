@@ -21,12 +21,12 @@ person:
 
 hero:
   # <span class="nb"> keeps phrases together when the line must wrap.
-  headline_1: <span class="nb">Carrier billing</span> for <span class="nb">1.5M+ subscribers.</span>
-  headline_2: <span class="nb">AI agents</span> that <span class="nb">help run it.</span>
+  headline_1: <span class="nb">Backend systems</span> <span class="nb">at scale.</span>
+  headline_2: <span class="nb">AI agents</span> <span class="nb">in production.</span>
   lead: >-
-    I own the integrations with 90+ mobile operators behind that platform, and
-    I build the production AI agents my team uses to catch billing anomalies
-    and review code. 13+ years on production backends, mostly PHP.
+    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience. I build
+    high-availability systems serving 1.5M+ subscribers across 90+ mobile
+    operators, and AI agents that help engineering teams run them.
 
 # Strongest four. Each has a one-line context.
 metrics:
@@ -86,8 +86,8 @@ billing:
   points:
     - title: Duplicate subscriptions
       detail: >-
-        Prevented duplicate subscriptions on a payment gateway, blocking new
-        ones with three independent layers.
+        Cleaned up live duplicate subscriptions on a payment gateway and
+        blocked new ones with three independent layers of prevention.
     - title: Asynchronous processing
       detail: >-
         Improved the reliability of the asynchronous billing flow.
@@ -100,7 +100,7 @@ billing:
       detail: application
     - name: Model-level lock
       detail: model
-    - name: Partial unique index
+    - name: Unique constraint
       detail: database
 
 projects:

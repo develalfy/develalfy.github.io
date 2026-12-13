@@ -5,6 +5,7 @@ description: "Case study: keeping money correct on a high-availability PHP and R
 permalink: /work/carrier-billing/
 ---
 {%- assign b = site.data.data.billing -%}
+{%- assign words = page.content | strip_html | number_of_words | plus: 199 -%}{%- assign mins = words | divided_by: 200 -%}
 <article class="case">
   <div class="wrap">
     <a class="case-back" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
@@ -16,7 +17,28 @@ permalink: /work/carrier-billing/
       <div><dt>Where</dt><dd>Sam Media, 2022 — present</dd></div>
       <div><dt>Scale</dt><dd>90+ operators · 1.5M+ active subscribers</dd></div>
       <div><dt>Stack</dt><dd>{{ b.stack | join: ', ' }}</dd></div>
+      <div><dt>Reading time</dt><dd>{{ mins }} min</dd></div>
     </dl>
+
+    <section class="case-outcomes" aria-labelledby="k-outcomes">
+      <h2 id="k-outcomes" class="mini-head mono">Key outcomes</h2>
+      <ul class="outcomes">
+        <li><strong>90+ operator integrations</strong> owned on a platform billing 1.5M+ active subscribers.</li>
+        <li><strong>Duplicates cleaned up and blocked</strong> by three independent layers of prevention.</li>
+        <li><strong>Safer change.</strong> An automated PHPUnit suite across the platform.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="On this page">
+      <h2 class="mini-head mono">On this page</h2>
+      <ul>
+        <li><a href="#b-context">Context</a></li>
+        <li><a href="#b-dup">Duplicate subscriptions</a></li>
+        <li><a href="#b-queue">Async processing</a></li>
+        <li><a href="#b-tests">Testing strategy</a></li>
+        <li><a href="#b-decisions">Decisions &amp; trade-offs</a></li>
+      </ul>
+    </nav>
 
     <section class="case-section" aria-labelledby="b-context">
       <h2 id="b-context">Context</h2>
@@ -29,7 +51,7 @@ permalink: /work/carrier-billing/
     <section class="case-section" aria-labelledby="b-dup">
       <h2 id="b-dup">Duplicate subscriptions</h2>
       <div class="prose">
-        <p>The same subscription request can arrive more than once. I designed prevention in three independent layers, so a new duplicate has to get past each of them:</p>
+        <p>One payment gateway integration had live duplicate subscriptions: the same subscriber subscribed twice. I cleaned up the existing duplicates and designed prevention in three independent layers, so a new duplicate has to get past each of them:</p>
         <ol class="layers layers-wide">
           {%- for l in b.layers %}
           <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
@@ -63,9 +85,9 @@ permalink: /work/carrier-billing/
           <p class="trade"><span class="mono">Trade-off</span> Three places to keep consistent when subscription rules change.</p>
         </div>
         <div class="decision">
-          <h3>Fix existing data, then prevent</h3>
-          <p>The database constraint protects the data no matter which code path writes it.</p>
-          <p class="trade"><span class="mono">Trade-off</span> Cleanup had to be done carefully on live subscriptions before any prevention shipped.</p>
+          <h3>Clean up and prevent, not one or the other</h3>
+          <p>Removing the existing duplicates fixes today's data. Prevention stops tomorrow's. Doing only one leaves either bad records in place or the door open for new ones.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Changing live subscription records needs more care than a code change, because every record is a paying customer.</p>
         </div>
         <div class="decision">
           <h3>Coverage across layers</h3>
@@ -75,14 +97,13 @@ permalink: /work/carrier-billing/
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="b-more">
-      <h2 id="b-more">Related</h2>
-      <div class="prose">
-        <p>The same platform is what <a class="inline-link" href="{{ '/work/samurai/' | relative_url }}">AI agent and AI health report</a> watch every night.</p>
-        <p>The platform is proprietary, so this page leaves out internal names, architecture details and business numbers beyond those above.</p>
-        <p><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
-      </div>
-    </section>
+
+    <p class="note case-note">The platform is proprietary, so this page leaves out internal names, architecture details and business numbers beyond those above.</p>
+    <a class="next-case" href="{{ '/work/samurai/' | relative_url }}">
+      <span class="mini-head mono">Next case study</span>
+      <span class="next-title">An AI agent that reads production data and gives every anomaly an owner <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="case-ask"><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
   </div>
 </article>
 <div class="section"></div>
