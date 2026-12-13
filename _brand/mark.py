@@ -32,15 +32,29 @@ def a_shape(left_foot, right_foot, t_left, t_right):
     inner = _hit(li, dl, ri, dr)
     return [lo, APEX, ro, ri, inner, li]
 
+def _edge_x(p, q, y):
+    """x on segment p->q at height y."""
+    return p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])
+
 def shapes(bold=False):
     # hairlines thicken for small sizes: False = display, "medium" = UI (24-40px), True = icon (<=32px tiles)
-    thin, bar_h = {False: (2.6, 1.7), "medium": (3.6, 2.7), True: (4.4, 4.0)}[bold]
+    thin, bar_h = {False: (2.4, 1.7), "medium": (3.6, 2.7), True: (5.0, 4.0)}[bold]
+    thick = 6.2
+    A = a_shape((2.8, 54.0), (45.5, 47.8), thin, thick)
+    spine = leg((37.6, 7.2), (17.6, 55.5), thick, thick)
+    # middle bar: top edge passes through the point where the spine's right edge
+    # crosses the A's inner right edge, so no sliver of background shows above it
+    cross = _hit(spine[1], (spine[2][0] - spine[1][0], spine[2][1] - spine[1][1]),
+                 A[4], (A[3][0] - A[4][0], A[3][1] - A[4][1]))
+    y0 = cross[1] - .05; y1 = y0 + bar_h
+    lo, ap = A[0], A[1]  # left leg outer edge: foot -> apex
+    mid = [(_edge_x(lo, ap, y0), y0), (58.0, y0), (58.0, y1), (_edge_x(lo, ap, y1), y1)]  # flush with the leg
     return [
-        a_shape((2.8, 54.0), (45.5, 47.8), thin, 5.6),  # A: thin left leg, thick right leg
-        leg((37.6, 7.2), (17.6, 55.5), 5.4, 5.4),       # reverse diagonal, thick
-        bar(34.9, 63.0, 7.2, bar_h),                    # E top
-        bar(12.0, 58.0, 28.5, bar_h),                   # E middle / A crossbar
-        bar(23.4, 61.0, 47.8, bar_h),                   # E bottom
+        A,
+        spine,
+        bar(31.9, 63.0, 7.2, bar_h),   # E top, overhangs the spine like the banner
+        mid,                           # E middle / A crossbar
+        bar(23.4, 61.0, 47.8, bar_h),  # E bottom
     ]
 
 def path_d(bold=False):
@@ -48,7 +62,8 @@ def path_d(bold=False):
     return "".join("M" + "L".join(f"{f(x)} {f(y)}" for x, y in poly) + "Z" for poly in shapes(bold))
 
 GRAD = {
-    "dark": ("#a5b4fc", "#818cf8", "#a78bfa"),   # indigo-300 -> indigo-400 -> violet-400
+    "dark": ("#a5b4fc", "#818cf8", "#a78bfa"),   # UI sizes: indigo-300 -> indigo-400 -> violet-400
+    "deep": ("#a5b4fc", "#6366f1", "#8b5cf6"),   # large art: deeper indigo, matches the banner
     "light": ("#4f46e5", "#4338ca", "#6d28d9"),  # indigo-600 -> indigo-700 -> violet-700
 }
 
@@ -65,7 +80,7 @@ def svg(variant="dark", bold=False, size=None, cls=None, bg=None, title=True):
                 f'<stop offset="0" stop-color="{a}"/><stop offset=".55" stop-color="{b}"/><stop offset="1" stop-color="{c}"/></linearGradient></defs>'
                 f'<path fill="url(#{gid})" d="{d}"/>')
     else:
-        fill = {"mono": "currentColor", "white": "#ffffff", "black": "#09090b"}[variant]
+        fill = {"mono": "currentColor", "white": "#ffffff", "black": "#09090b", "solid": "#a5b4fc"}[variant]
         body = f'<path fill="{fill}" d="{d}"/>'
     return head + body + "</svg>"
 
@@ -75,3 +90,16 @@ if __name__ == "__main__":
         (out / f"ae-mark-{v}.svg").write_text(svg(v) + "\n")
         (out / f"ae-mark-{v}-small.svg").write_text(svg(v, bold=True) + "\n")
     print(path_d())
+
+
+def _check():
+    for bold in (False, "medium", True):
+        A, spine, top, mid, bot = shapes(bold)
+        # left end of the middle bar sits on the A's outer left edge (no stub)
+        for (x, y) in (mid[0], mid[3]):
+            assert abs(x - _edge_x(A[0], A[1], y)) < 1e-9
+        # bar top is at/above the spine x A-inner crossing (no gap triangle)
+        cross = _hit(spine[1], (spine[2][0] - spine[1][0], spine[2][1] - spine[1][1]), A[4], (A[3][0] - A[4][0], A[3][1] - A[4][1]))
+        assert mid[0][1] <= cross[1]
+        assert top[0][0] < spine[0][0]  # top bar overhangs the spine
+    return "ok"

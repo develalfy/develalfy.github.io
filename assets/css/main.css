@@ -448,7 +448,7 @@ main:focus { outline: none; }
   --grid-line: rgba(129, 140, 248, .07);
   --blueprint: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
 }
-.mark { width: 36px; height: auto; }
+.mark { width: 32px; height: auto; }
 .brand:hover .mark { filter: brightness(1.12); }
 
 /* hero: faint blueprint grid behind the console, fading out */
@@ -460,16 +460,6 @@ main:focus { outline: none; }
           mask-image: radial-gradient(ellipse 55% 75% at 78% 28%, #000 10%, transparent 70%);
   pointer-events: none;
 }
-/* hero: circuit traces run in from the left edge and stop just short of the headline (wide screens only) */
-@media (min-width: 85em) {
-  .hero::after {
-    content: ""; position: absolute; z-index: -1; left: 0; top: 4.25rem; height: 150px;
-    width: calc((100% - var(--wrap)) / 2 + var(--gutter) - 1rem);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150' fill='none'%3E%3Cg stroke='%23818cf8' stroke-opacity='.4'%3E%3Cpath d='M0 22H150l22 22h128'/%3E%3Cpath d='M0 82H180l16-16h88'/%3E%3Cpath d='M0 132H140l20-20h140'/%3E%3C/g%3E%3Cg fill='%23818cf8'%3E%3Ccircle cx='62' cy='22' r='2'/%3E%3Ccircle cx='98' cy='82' r='2'/%3E%3Ccircle cx='44' cy='132' r='2'/%3E%3Ccircle cx='297' cy='44' r='2.5'/%3E%3Ccircle cx='281' cy='66' r='2.5'/%3E%3Ccircle cx='297' cy='112' r='2.5'/%3E%3C/g%3E%3C/svg%3E") right center / auto 100% no-repeat;
-    pointer-events: none;
-  }
-}
-
 /* section eyebrows: a short trace with an end node */
 .eyebrow::after {
   content: ""; width: 64px; height: 9px; flex: none;
@@ -485,4 +475,4 @@ main:focus { outline: none; }
 .prose .layers li + li::before { content: ""; left: 1.6rem; top: calc(-1 * var(--s2) - 1px); width: 1px; height: var(--s2); background: rgba(129, 140, 248, .45); }
 .arch { background: var(--bg-sunken); }
 
-@media print { .hero::before, .hero::after, .eyebrow::after { display: none; } }
+@media print { .hero::before, .eyebrow::after { display: none; } }
