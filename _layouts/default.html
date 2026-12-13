@@ -28,7 +28,6 @@
   {%- capture mail %}mailto:{{ p.email }}{% endcapture %}
   {%- capture gh %}https://github.com/{{ p.github }}{% endcapture %}
   {%- capture li %}https://www.linkedin.com/in/{{ p.linkedin }}/{% endcapture %}
-  {%- capture x %}https://x.com/{{ p.twitter }}{% endcapture %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,7 +48,7 @@
       "homeLocation": { "@type": "Place", "name": "Kuala Lumpur, Malaysia" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.data.data.education.school | jsonify }} },
       "knowsAbout": ["PHP", "Laravel", "Symfony", "Backend engineering", "Carrier billing", "MySQL", "PostgreSQL", "RabbitMQ", "AI agents", "LLM code review", "Engineering automation", "PHPUnit"],
-      "sameAs": [{{ gh | jsonify }}, {{ li | jsonify }}, {{ x | jsonify }}]
+      "sameAs": [{{ gh | jsonify }}, {{ li | jsonify }}]
     }
   }
   </script>
@@ -94,7 +93,6 @@
       <ul class="footer-links">
         <li><a href="https://github.com/{{ p.github }}" rel="me">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}/" rel="me">LinkedIn</a></li>
-        <li><a href="https://x.com/{{ p.twitter }}" rel="me">X (Twitter)</a></li>
         <li><a {{ cv_attrs }}>CV (PDF)</a></li>
       </ul>
     </div>

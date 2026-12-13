@@ -1,16 +1,15 @@
 ---
-# develalfy.me — Senior Backend Engineer + AI Builder
+# develalfy.me — Senior Backend Engineer · Production AI Systems
 title: Ashraf Elalfi
 title_separator: ' | '
 description: >-
-  Ashraf Elalfi (develalfy), Senior Backend Engineer. 10+ years of PHP
+  Ashraf Elalfi (develalfy), Senior Backend Engineer. 13+ years of PHP
   backends, carrier billing for 1.5M+ subscribers across 90+ mobile
   operators, and production AI agents for anomaly detection and code review.
 tagline: Senior Backend Engineer · Production AI Systems
 author:
   name: Ashraf Elalfi
   email: iam@develalfy.me
-  twitter: develalfy
 baseurl: '/'
 url: 'https://develalfy.me'
 lang: en
@@ -35,12 +34,11 @@ defaults:
     values: { sitemap: false }
 
 exclude: [README.md, .github, .idea]
+# Only the card type: no X account is linked (owner, 2026-12).
 twitter:
-  username: develalfy
   card: summary_large_image
 social:
   name: Ashraf Elalfi
   links:
     - https://github.com/develalfy
-    - https://linkedin.com/in/develalfy
-    - https://x.com/develalfy
+    - https://www.linkedin.com/in/develalfy/

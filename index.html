@@ -8,7 +8,7 @@ layout: default
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="status"><span class="pulse" aria-hidden="true"></span>{{ p.status }}</p>
+      <p class="status"><span class="pulse" aria-hidden="true"></span>{{ p.status | escape }}</p>
       <p class="kicker"><strong>{{ p.name }}</strong><span class="kicker-sep" aria-hidden="true">/</span>{{ p.role }} · {{ p.focus }}</p>
       <h1 id="hero-title" class="headline"><span>{{ d.hero.headline_1 }}</span> <span class="headline-2">{{ d.hero.headline_2 }}</span></h1>
       <p class="lead">{{ d.hero.lead }}</p>
@@ -48,7 +48,7 @@ layout: default
 <span class="l" style="--i:8"><i>          @owner-b · awaiting reply</i></span>
 <span class="l" style="--i:9"><b class="yellow">●</b> YELLOW  op-52  opt-outs +18%</span>
 <span class="l" style="--i:10"> </span>
-<span class="l" style="--i:11"><b class="ok">✓</b> posted to #health-report</span></code></pre>
+<span class="l" style="--i:11"><b class="ok">✓</b> report posted to Slack</span></code></pre>
 <pre class="panel" id="panel-review"><code><span class="l" style="--i:0"><b class="p">$</b> mr-review !142</span>
 <span class="l" style="--i:1"><b class="ok">✓</b> diff loaded <i>· 12 files · +418 −97</i></span>
 <span class="l" style="--i:2"><b class="ok">✓</b> first-pass review complete</span>
@@ -93,7 +93,7 @@ layout: default
   <div class="wrap">
     <header class="section-head">
       <p class="eyebrow mono"><span>01</span> Selected work</p>
-      <h2 id="work-title">AI in production, on a billing platform I know end to end.</h2>
+      <h2 id="work-title"><span class="line">Backend that moves money.</span> <span class="line">AI that helps run it.</span></h2>
     </header>
 
     <article class="feature">
@@ -127,22 +127,33 @@ layout: default
       </figure>
     </article>
 
-    <div class="projects">
-      {%- assign bill = d.projects[0] %}
-      <article class="project">
-        <p class="kind mono">{{ bill.kind }}</p>
-        <h3>{{ bill.name }}</h3>
-        <p>{{ bill.summary }}</p>
-        <figure class="mini" aria-label="Illustration of one renewal through an operator integration, synthetic">
-<pre class="mini-tree mono">renewal sub-8812 · operator-17
-├── charge request  <span class="add">queued</span>  RabbitMQ
-├── operator API    <span class="add">200</span>     callback pending
-└── callback        <span class="add">billed</span>  idempotent update</pre>
-        </figure>
-        <p class="stack mono">{{ bill.stack | join: ' · ' }}</p>
-      </article>
+    {%- assign b = d.billing %}
+    <article class="feature feature-alt">
+      <div class="feature-copy">
+        <p class="kind mono">{{ b.kind }}</p>
+        <h3 class="feature-title">{{ b.name }}</h3>
+        <p class="feature-summary">{{ b.summary }}</p>
+        <dl class="psr">
+          {%- for pt in b.points %}
+          <div><dt>{{ pt.title }}</dt><dd>{{ pt.detail }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <p class="stack mono">{{ b.stack | join: ' · ' }}</p>
+        <a class="text-link" href="{{ '/work/carrier-billing/' | relative_url }}">Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="feature-visual">
+        <figcaption class="visual-label mono">One duplicate, three chances to stop it</figcaption>
+        <ol class="layers">
+          {%- for l in b.layers %}
+          <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
+          {%- endfor %}
+        </ol>
+        <p class="layers-out mono"><span class="ok">✓</span> a duplicate has to pass all three</p>
+      </figure>
+    </article>
 
-      {%- assign mr = d.projects[1] %}
+    <div class="projects">
+      {%- assign mr = d.projects[0] %}
       <article class="project">
         <p class="kind mono">{{ mr.kind }}</p>
         <h3>{{ mr.name }}</h3>
@@ -153,6 +164,21 @@ layout: default
           <div class="mini-comment"><span class="mono">review-bot</span> <code>$status</code> is null when the gateway omits it. Guard before calling <code>isFinal()</code>.</div>
         </figure>
         <p class="stack mono">{{ mr.stack | join: ' · ' }}</p>
+      </article>
+
+      {%- assign hub = d.projects[1] %}
+      <article class="project">
+        <p class="kind mono">{{ hub.kind }}</p>
+        <h3>{{ hub.name }}</h3>
+        <p>{{ hub.summary }}</p>
+        <figure class="mini" aria-label="Illustration of the skills hub layout">
+<pre class="mini-tree mono">skills/
+├── phpunit-generation/
+├── php-upgrade/
+├── prod-log-investigation/
+└── <span class="dim">+ 4 more, contributed by the team</span></pre>
+        </figure>
+        <p class="stack mono">{{ hub.stack | join: ' · ' }}</p>
       </article>
     </div>
   </div>
@@ -170,7 +196,7 @@ layout: default
         {%- for e in d.experiences %}
         <li class="role{% if forloop.first %} role-current{% endif %}">
           <div class="role-head">
-            <h3>{{ e.role }} <span class="at">at {{ e.company }}</span></h3>
+            <h3>{{ e.role | escape }} <span class="at">at {{ e.company }}</span></h3>
             <p class="mono dim">{{ e.time }} · {{ e.location }}</p>
           </div>
           <ul class="role-points">
@@ -186,7 +212,7 @@ layout: default
           {%- for e in d.earlier %}
           <li class="role">
             <div class="role-head">
-              <h3>{{ e.role }} <span class="at">at {{ e.company }}</span></h3>
+              <h3>{{ e.role | escape }} <span class="at">at {{ e.company }}</span></h3>
               <p class="mono dim">{{ e.time }} · {{ e.location }}</p>
             </div>
             <p>{{ e.detail }}</p>
@@ -207,7 +233,7 @@ layout: default
     <dl class="expertise">
       {%- for x in d.expertise %}
       <div class="ex">
-        <dt>{{ x.area }}</dt>
+        <dt>{{ x.area | escape }}</dt>
         <dd>{{ x.how }}</dd>
         <dd class="mono dim">{{ x.tools }}</dd>
       </div>

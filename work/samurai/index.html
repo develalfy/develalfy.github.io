@@ -12,7 +12,7 @@ permalink: /work/samurai/
     <h1>An AI agent that reads production data and gives every anomaly an owner.</h1>
     <p class="case-lead">{{ f.summary }}</p>
     <dl class="case-facts">
-      <div><dt>Role</dt><dd>Designed and built it</dd></div>
+      <div><dt>Role</dt><dd>Designed, built and operate it</dd></div>
       <div><dt>Where</dt><dd>Sam Media</dd></div>
       <div><dt>Status</dt><dd>In production, runs nightly</dd></div>
       <div><dt>Stack</dt><dd>{{ f.stack | join: ', ' }}</dd></div>
@@ -21,15 +21,8 @@ permalink: /work/samurai/
     <section class="case-section" aria-labelledby="c-context">
       <h2 id="c-context">Context</h2>
       <div class="prose">
-        <p>The platform bills <strong>1.5M+ active subscribers</strong> through <strong>90+ mobile operators</strong>. Each operator has its own integration and its own failure modes: renewals that stop, callbacks that error, opt-outs that spike. Each country has an owner who has to act when that happens.</p>
-      </div>
-    </section>
-
-    <section class="case-section" aria-labelledby="c-problem">
-      <h2 id="c-problem">Problem</h2>
-      <div class="prose">
-        <p>{{ f.problem }}</p>
-        <p>The data to catch these problems already existed, spread across databases, a warehouse, logs, error tracking and dashboards. What was missing was someone reading all of it every day and making sure each finding reached a person.</p>
+        <p>The platform bills <strong>1.5M+ active subscribers</strong> through <strong>90+ mobile operators</strong>. When renewals stop, callbacks fail or opt-outs jump for one operator, money is lost quietly until someone notices. Each country has an owner who has to act when that happens.</p>
+        <p>{{ f.problem }} The data already existed, spread across databases, a warehouse, logs, error tracking and dashboards. What was missing was something that read all of it every day and made sure each finding reached a person.</p>
       </div>
     </section>
 
@@ -38,11 +31,11 @@ permalink: /work/samurai/
       <div class="prose">
         <p>AI agent is one agent with three jobs, all in Slack:</p>
         <ul>
-          <li><strong>AI health report.</strong> A nightly report in <code>#health-report</code>, ranked red, orange and yellow. Red and orange findings tag the responsible country owner, and the agent tracks the owner's status reply until the finding is closed.</li>
+          <li><strong>AI health report.</strong> A nightly report ranked red, orange and yellow. Red and orange findings tag the responsible country owner, and the agent tracks the owner's status reply until the finding is closed.</li>
           <li><strong>Alert replies.</strong> When a Grafana alert fires, it replies in the thread with a two-line next step.</li>
-          <li><strong>Team questions.</strong> Engineering, QA and Customer Care ask questions in plain language and get answers from production data.</li>
+          <li><strong>Team questions.</strong> Engineering, QA and Customer Care ask in plain language and get answers from production data.</li>
         </ul>
-        <div class="arch-wrap" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens"><svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-t arch-d">
+        <section class="arch-wrap" tabindex="0" aria-label="Architecture diagram, scrolls sideways on small screens"><svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-t arch-d">
           <title id="arch-t">Architecture</title>
           <desc id="arch-d">Seven data sources connect with read-only access to the AI agent agent, which posts to Slack: the nightly anomaly report, alert replies and answers to team questions. Country owners reply in Slack and the agent tracks their status.</desc>
           <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4a4a55"/></marker></defs>
@@ -61,24 +54,71 @@ permalink: /work/samurai/
             <path d="M454 151 H520" stroke="#4a4a55" marker-end="url(#ar)"/>
             <text x="532" y="30" fill="#8a8a95" font-size="10" letter-spacing="1">SLACK</text>
             <g fill="none" stroke="#2c2c33"><rect x="524" y="62" width="176" height="44" rx="5"/><rect x="524" y="129" width="176" height="44" rx="5"/><rect x="524" y="196" width="176" height="44" rx="5"/></g>
-            <text x="538" y="81" fill="#ededf0">#health-report</text><text x="538" y="97" fill="#8a8a95">nightly ranked report</text>
+            <text x="538" y="81" fill="#ededf0">Anomaly report</text><text x="538" y="97" fill="#8a8a95">nightly, ranked</text>
             <text x="538" y="148" fill="#ededf0">Alert threads</text><text x="538" y="164" fill="#8a8a95">two-line next step</text>
             <text x="538" y="215" fill="#ededf0">Team questions</text><text x="538" y="231" fill="#8a8a95">Eng · QA · Care</text>
             <text x="524" y="268" fill="#5fd39a">owner reply → status tracked</text>
           </g>
-        </svg></div>
+        </svg></section>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="c-how">
+      <h2 id="c-how">How a nightly run works</h2>
+      <div class="prose">
+        <ol class="steps">
+          <li><strong>Scheduled.</strong> Runs are started by code, not by the model.</li>
+          <li><strong>Read.</strong> The agent queries databases, the warehouse and logs with read-only access, and checks Sentry and Grafana.</li>
+          <li><strong>Compare.</strong> Metrics are compared with the same weekday in earlier weeks, so a quiet weekend is not mistaken for an outage. The rules separate lower traffic from a broken pipeline.</li>
+          <li><strong>Check what the team already knows.</strong> Before deciding what is new, the run reads short-lived facts the team posted in earlier report threads.</li>
+          <li><strong>Report.</strong> One root message with the ranked findings, details in thread replies, and the country owner tagged on red and orange.</li>
+          <li><strong>Track.</strong> Owners reply in the thread, and the status of each finding is carried forward.</li>
+        </ol>
+        <div class="split-table">
+          <div>
+            <h3 class="mini-head mono">Enforced by code and config</h3>
+            <ul>
+              <li>Schedule and the single-run lock</li>
+              <li>Read-only credentials on every source</li>
+              <li>Expiry dates on team facts</li>
+              <li>When it runs</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mini-head mono">Decided by the model</h3>
+            <ul>
+              <li>Which queries to run while investigating</li>
+              <li>Applying the written analysis rules to the data</li>
+              <li>Writing each finding and next step in plain language</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="case-section" aria-labelledby="c-decisions">
-      <h2 id="c-decisions">Design decisions</h2>
-      <div class="prose">
-        <ul>
-          <li><strong>Read-only access everywhere.</strong> The agent can read every source and write to none of them. A wrong answer costs a Slack message, not a billing incident.</li>
-          <li><strong>Severity, not volume.</strong> A ranked red / orange / yellow report instead of one alert per metric. Owners see what matters first.</li>
-          <li><strong>A named owner for every serious finding.</strong> Red and orange findings tag the country owner. The finding stays open until that person replies with a status.</li>
-          <li><strong>Work where the team already works.</strong> Reports, alert replies and questions all live in Slack threads, so there is no new tool to adopt.</li>
-        </ul>
+      <h2 id="c-decisions">Engineering decisions and trade-offs</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Read-only on every source</h3>
+          <p>The agent can read every system and write to none of them. A wrong answer costs a Slack message, not a billing incident.</p>
+          <p class="trade"><span class="mono">Trade-off</span> It can suggest a fix but never apply one. People stay responsible for every change in production.</p>
+        </div>
+        <div class="decision">
+          <h3>Rules in a reviewed skill, facts in an expiring file</h3>
+          <p>How to analyse lives in a version-controlled skill. It changes only through git review and is checked by replaying a past day. What the team learns in report threads is kept for a limited time.</p>
+          <p class="trade"><span class="mono">Trade-off</span> A chat message can never quietly change the rules. When a fact expires, the problem is checked again and the team is asked whether it is still known, so a muted issue does not stay muted.</p>
+        </div>
+        <div class="decision">
+          <h3>Severity and an owner, not more alerts</h3>
+          <p>One ranked report a night instead of one alert per metric. Red and orange findings name a country owner and stay open until that person replies.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Findings arrive on a daily cycle. Fast failures are left to Grafana alerts, which the agent answers in their own threads.</p>
+        </div>
+        <div class="decision">
+          <h3>Scheduled, not real-time</h3>
+          <p>If a nightly run fails, the next one does not silently catch up. A person starts the recovery run, and the failed thread is updated to point at the recovered report.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Recovery needs a human. In return, the channel never gets duplicate or out-of-order reports.</p>
+        </div>
       </div>
     </section>
 
@@ -87,9 +127,9 @@ permalink: /work/samurai/
       <div>
         <figure class="slack" aria-label="Simulated AI health report report with synthetic data">
           <div class="slack-head"><strong>AI agent</strong><span class="dim mono">scheduled report</span></div>
-          <p class="muted">Nightly report · 3 findings</p>
+          <p class="muted">3 findings · details in thread</p>
           <ol>
-            <li><span class="sev red">RED</span><span>operator-17: renewals down 84% against its usual level<span class="sub">@owner-a · investigating</span></span></li>
+            <li><span class="sev red">RED</span><span>operator-17: renewals down 84% against the same weekday<span class="sub">@owner-a · investigating</span></span></li>
             <li><span class="sev orange">ORANGE</span><span>operator-04: callback errors up 6×<span class="sub">@owner-b · awaiting reply</span></span></li>
             <li><span class="sev yellow">YELLOW</span><span>operator-52: opt-outs up 18%<span class="sub">watch only</span></span></li>
           </ol>

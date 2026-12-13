@@ -11,7 +11,6 @@ person:
   email: iam@develalfy.me
   github: develalfy
   linkedin: develalfy
-  twitter: develalfy
   cv_pdf: /Alfy_Backend_Developer_CV.pdf
   cv_name: Ashraf-Elalfi-Senior-Backend-Engineer-CV.pdf
   location_short: Kuala Lumpur (on-site/hybrid) · Cairo (remote, UTC+2)
@@ -27,21 +26,21 @@ hero:
   lead: >-
     I own the carrier-billing integrations behind a platform serving 1.5M+
     active subscribers across 90+ mobile operators, and I build the production
-    AI agents my team uses to catch billing anomalies and review code. 10+
+    AI agents my team uses to catch billing anomalies and review code. 13+
     years on production backends, mostly PHP.
 
 # Strongest four. Each has a one-line context.
 metrics:
   - value: 1.5M+
     label: active subscribers
-    context: on the billing platform I work on
+    context: on the billing platform
   - value: 90+
     label: mobile operators
     context: carrier integrations I own
   - value: PHPUnit
     label: automated test suite
     context: built on a live platform
-  - value: 10+
+  - value: 13+
     label: years in production
     context: PHP backends since 2013
 
@@ -77,22 +76,48 @@ featured:
     - step: Track
       detail: until closed
 
+billing:
+  name: Billing reliability on a carrier platform
+  kind: Backend · Sam Media · proprietary
+  summary: >-
+    I own the integrations with 90+ mobile network operators on a
+    high-availability PHP and RabbitMQ platform that bills 1.5M+ active
+    subscribers. The work is keeping money correct: no double charges,
+    healthy queues, and tests that make change safe.
+  points:
+    - title: Duplicate subscriptions
+      detail: >-
+        Prevented duplicate subscriptions on a payment gateway, blocking new
+        ones with three independent layers.
+    - title: Asynchronous processing
+      detail: >-
+        Improved the reliability of the asynchronous billing flow.
+    - title: Testing from zero
+      detail: >-
+        PHPUnit across the platform's architectural layers.
+  stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL, PHPUnit]
+  layers:
+    - name: Application guard
+      detail: application
+    - name: Model-level lock
+      detail: model
+    - name: Partial unique index
+      detail: database
+
 projects:
-  - name: Carrier-billing integration layer
-    kind: Core platform · Sam Media
-    summary: >-
-      I own the integrations with 90+ mobile network operators on a
-      high-availability PHP and RabbitMQ platform serving 1.5M+ active
-      subscribers. Each operator has its own billing API, callbacks and
-      failure modes. I also built the platform's PHPUnit suite from zero:
-      An automated PHPUnit suite across the platform.
-    stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL]
   - name: AI merge-request reviewer
     kind: AI in CI · Sam Media
     summary: >-
       A review bot on n8n and GitLab CI. Every merge request gets an automated
       first-pass review with inline comments that flag likely bugs.
     stack: [n8n, GitLab CI, LLM]
+  - name: AI Agent Skills Hub
+    kind: Team enablement · Sam Media
+    summary: >-
+      I founded an internal hub of agent skills for Claude Code, Cursor and
+      OpenCode. The team grew it to 7 contributed skills, covering PHPUnit
+      generation, PHP upgrades and production log investigation.
+    stack: [Claude Code, Cursor, OpenCode]
 
 # ── Experience ───────────────────────────────────────────────
 experiences:

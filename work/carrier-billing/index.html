@@ -1,0 +1,88 @@
+---
+layout: default
+title: "Billing reliability on a carrier platform: duplicate prevention, queues and tests"
+description: "Case study: keeping money correct on a high-availability PHP and RabbitMQ billing platform serving 1.5M+ subscribers across 90+ mobile operators."
+permalink: /work/carrier-billing/
+---
+{%- assign b = site.data.data.billing -%}
+<article class="case">
+  <div class="wrap">
+    <a class="case-back" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
+    <p class="eyebrow mono"><span>Case study</span> {{ b.kind }}</p>
+    <h1>Keeping money correct on a platform that bills 1.5M+ subscribers.</h1>
+    <p class="case-lead">{{ b.summary }}</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Senior engineer, owner of the carrier integrations</dd></div>
+      <div><dt>Where</dt><dd>Sam Media, 2022 — present</dd></div>
+      <div><dt>Scale</dt><dd>90+ operators · 1.5M+ active subscribers</dd></div>
+      <div><dt>Stack</dt><dd>{{ b.stack | join: ', ' }}</dd></div>
+    </dl>
+
+    <section class="case-section" aria-labelledby="b-context">
+      <h2 id="b-context">Context</h2>
+      <div class="prose">
+        <p>Carrier billing charges a subscription to the subscriber's phone bill through the mobile operator. The platform is a high-availability PHP system with RabbitMQ for asynchronous work. I own its integrations with <strong>90+ mobile network operators</strong>.</p>
+        <p>In this domain a bug is rarely a crash. It is a subscriber charged twice, or a renewal that quietly never happens. Both cost money and trust, and neither shows up as an error page.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-dup">
+      <h2 id="b-dup">Duplicate subscriptions</h2>
+      <div class="prose">
+        <p>The same subscription request can arrive more than once. I designed prevention in three independent layers, so a new duplicate has to get past each of them:</p>
+        <ol class="layers layers-wide">
+          {%- for l in b.layers %}
+          <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
+          {%- endfor %}
+        </ol>
+        <p>The database constraint is the last line: whatever happens in application code, the database itself refuses the duplicate row. Each layer catches cases the others can miss.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-queue">
+      <h2 id="b-queue">Asynchronous processing</h2>
+      <div class="prose">
+        <p>Much of the billing flow runs through RabbitMQ. I worked on making those queue-based workflows more reliable.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-tests">
+      <h2 id="b-tests">Testing strategy</h2>
+      <div class="prose">
+        <p>I led the build-out of the platform's automated PHPUnit suite, spanning its architectural layers.</p>
+        <p>On a live billing platform, tests are what make it safe to change anything else, including the duplicate-prevention work above.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-decisions">
+      <h2 id="b-decisions">Engineering decisions and trade-offs</h2>
+      <div class="decisions">
+        <div class="decision">
+          <h3>Three layers instead of one check</h3>
+          <p>An application check alone fails under concurrency or when a new code path skips it. A database constraint alone turns every duplicate attempt into an exception. Together, the common case is stopped early and the rare case still cannot write bad data.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Three places to keep consistent when subscription rules change.</p>
+        </div>
+        <div class="decision">
+          <h3>Fix existing data, then prevent</h3>
+          <p>The database constraint protects the data no matter which code path writes it.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Cleanup had to be done carefully on live subscriptions before any prevention shipped.</p>
+        </div>
+        <div class="decision">
+          <h3>Coverage across layers</h3>
+          <p>Tests span the platform's architectural layers, so a change in one part of the flow is checked against the rest.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Built while the platform kept running in production, so coverage grows step by step.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-more">
+      <h2 id="b-more">Related</h2>
+      <div class="prose">
+        <p>The same platform is what <a class="inline-link" href="{{ '/work/samurai/' | relative_url }}">AI agent and AI health report</a> watch every night.</p>
+        <p>The platform is proprietary, so this page leaves out internal names, architecture details and business numbers beyond those above.</p>
+        <p><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </div>
+</article>
+<div class="section"></div>
