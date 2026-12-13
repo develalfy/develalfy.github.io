@@ -476,4 +476,4 @@ main:focus { outline: none; }
 .arch { background: var(--bg-sunken); }
 
 @media print { .hero::before, .eyebrow::after { display: none; } }
-.mini-note { margin-top: var(--s2); font-size: .6875rem; color: var(--text-3); }
+.mini-note { margin: 0; padding: var(--s2) var(--s4); border-top: 1px solid var(--line); font-size: .6875rem; color: var(--text-3); }
