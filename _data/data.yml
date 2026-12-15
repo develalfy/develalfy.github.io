@@ -22,8 +22,8 @@ hero:
   lead: >-
     I'm Ashraf, a Senior Backend Engineer with 13+ years of experience
     building backend systems. I specialize in payments, reliability and
-    production AI. At Sam Media, since 2022, I work on the carrier-billing
-    platform behind its 1.5M+ subscribers, and I designed,
+    production AI. Since 2022, I've worked on Sam Media's carrier-billing
+    platform, supporting a business that serves 1.5M+ subscribers. I designed,
     implemented and maintain the AI operations solution that helps the team
     run it.
 
@@ -103,7 +103,7 @@ featured:
     - step: Assign
       detail: a named owner
     - step: Track
-      detail: until closed
+      detail: until resolved
 
 projects:
   - name: AI merge-request review

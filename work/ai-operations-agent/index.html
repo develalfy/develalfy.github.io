@@ -24,8 +24,8 @@ permalink: /work/ai-operations-agent/
       <h2 id="k-outcomes" class="mini-head mono">Key outcomes</h2>
       <ul class="outcomes">
         <li><strong>In production.</strong> A severity-ranked report on billing health, on a schedule.</li>
-        <li><strong>An owner for every serious finding.</strong> High-severity findings name a person and are tracked until closed.</li>
-        <li><strong>Least privilege by design.</strong> The agent can read what it needs and change nothing.</li>
+        <li><strong>An owner for every serious finding.</strong> High-severity findings name a person and are tracked until resolved.</li>
+        <li><strong>Least privilege by design.</strong> The agent has read-only access to production data and cannot modify production systems. Separately, it posts reports and tracks finding status for the team.</li>
       </ul>
     </section>
 
@@ -53,7 +53,7 @@ permalink: /work/ai-operations-agent/
       <div class="prose">
         <p>One agent with three jobs, all where the team already works:</p>
         <ul>
-          <li><strong>Scheduled health report.</strong> Findings ranked red, orange and yellow. Serious findings name the responsible owner, and the agent follows their status until the finding is closed.</li>
+          <li><strong>Scheduled health report.</strong> Findings ranked red, orange and yellow. Serious findings name the responsible owner, and the agent follows their status until the finding is resolved.</li>
           <li><strong>Incident context.</strong> When something fires, it adds context and a suggested next step for the engineer on it.</li>
           <li><strong>Conversational investigations.</strong> Engineering, QA and Customer Care ask in plain language and get answers grounded in operational data.</li>
         </ul>
@@ -92,17 +92,18 @@ permalink: /work/ai-operations-agent/
         <ol class="steps">
           <li><strong>Read.</strong> On a schedule, the agent queries operational data with read-only access.</li>
           <li><strong>Detect.</strong> It compares current billing behaviour with recent history and looks for anomalies.</li>
-          <li><strong>Prioritize.</strong> Findings are graded red, orange or yellow, so the most expensive problem is read first.</li>
+          <li><strong>Prioritize.</strong> Findings are graded red, orange or yellow, so the highest-priority findings are reviewed first.</li>
           <li><strong>Assign.</strong> Serious findings name the responsible owner.</li>
-          <li><strong>Track.</strong> Owners reply in the thread, and the status of each finding is followed until it is closed.</li>
+          <li><strong>Track.</strong> Owners post status updates in the thread. A reply does not close a finding: tracking continues until it is resolved.</li>
         </ol>
         <div class="split-table">
           <div>
             <h3 class="mini-head mono">Fixed by code and access control</h3>
             <ul>
               <li>When it runs</li>
-              <li>What it can read, and that it can write nothing</li>
-              <li>Where the report goes</li>
+              <li>Read-only access to production data, with no ability to modify production systems</li>
+              <li>Posting reports and tracking finding status, kept separate from production access</li>
+              <li>Where reports are posted</li>
             </ul>
           </div>
           <div>
@@ -122,12 +123,12 @@ permalink: /work/ai-operations-agent/
       <div class="decisions">
         <div class="decision">
           <h3>Least privilege, people in the loop</h3>
-          <p>The agent can read what it needs and change nothing, so it cannot alter production. That does not make a wrong answer harmless: a wrong finding can still send someone in the wrong direction. That is why findings go to a named owner who checks them before anyone acts.</p>
+          <p>The agent has read-only access to production data and cannot modify production systems; its reporting and status tracking happen outside production. That does not make a wrong answer harmless: a wrong finding can still send someone in the wrong direction. That is why findings go to a named owner who checks them before anyone acts.</p>
           <p class="trade"><span class="mono">Trade-off</span> It can suggest a fix but never apply one. People stay responsible for every change in production.</p>
         </div>
         <div class="decision">
           <h3>Severity and an owner, not more alerts</h3>
-          <p>One ranked report instead of one alert per metric. Serious findings name an owner and stay open until that person replies.</p>
+          <p>One ranked report instead of one alert per metric. Serious findings name an owner and stay tracked until they are resolved, not just until someone replies.</p>
           <p class="trade"><span class="mono">Trade-off</span> A scheduled report is not real-time. Fast failures stay with the existing alerting, where the agent adds context.</p>
         </div>
       </div>
