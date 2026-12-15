@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Billing reliability on a carrier platform: idempotency, concurrency and tests"
-description: "Case study: keeping money correct on a high-availability PHP and RabbitMQ carrier-billing platform, with layered duplicate prevention, reliable asynchronous processing and automated tests."
+title: "Payments reliability on a carrier-billing platform: idempotency, messaging, tests and incidents"
+description: "Case study: keeping money correct on a high-availability PHP and RabbitMQ carrier-billing platform, with idempotency safeguards, reliable messaging, layered tests and production incident ownership."
 permalink: /work/carrier-billing/
 ---
 {%- assign b = site.data.data.billing -%}
@@ -13,7 +13,7 @@ permalink: /work/carrier-billing/
     <h1>Keeping money correct on a carrier-billing platform.</h1>
     <p class="case-lead">{{ b.summary }}</p>
     <dl class="case-facts">
-      <div><dt>Role</dt><dd>Senior engineer on the carrier integrations</dd></div>
+      <div><dt>Role</dt><dd>Senior engineer on the billing integrations</dd></div>
       <div><dt>Where</dt><dd>Sam Media, 2022 — present</dd></div>
       <div><dt>Company scale</dt><dd>1.5M+ subscribers · 90 operators · 46 countries</dd></div>
       <div><dt>Stack</dt><dd>{{ b.stack | join: ', ' }}</dd></div>
@@ -23,9 +23,9 @@ permalink: /work/carrier-billing/
     <section class="case-outcomes" aria-labelledby="k-outcomes">
       <h2 id="k-outcomes" class="mini-head mono">Key outcomes</h2>
       <ul class="outcomes">
-        <li><strong>Idempotent subscriptions.</strong> Duplicate creation is stopped by three independent layers.</li>
-        <li><strong>Reliable async flows.</strong> Queue-based billing work on RabbitMQ made more dependable.</li>
-        <li><strong>Safer change.</strong> A PHPUnit suite across the platform's layers guards billing logic.</li>
+        <li><strong>Safe to retry.</strong> Idempotency and concurrency safeguards on subscription and payment-callback flows.</li>
+        <li><strong>Safer change.</strong> A PHPUnit coverage strategy plus Behat/Gherkin integration tests guard billing logic in CI.</li>
+        <li><strong>Incidents closed properly.</strong> Root cause, recovery validation and revenue impact analysis.</li>
       </ul>
     </section>
 
@@ -33,9 +33,12 @@ permalink: /work/carrier-billing/
       <h2 class="mini-head mono">On this page</h2>
       <ul>
         <li><a href="#b-context">Context</a></li>
+        <li><a href="#b-flows">Payment flows</a></li>
         <li><a href="#b-dup">Idempotency &amp; concurrency</a></li>
-        <li><a href="#b-queue">Async processing</a></li>
+        <li><a href="#b-queue">Messaging</a></li>
         <li><a href="#b-tests">Testing strategy</a></li>
+        <li><a href="#b-incidents">Incidents</a></li>
+        <li><a href="#b-platform">Platform work</a></li>
         <li><a href="#b-decisions">Decisions &amp; trade-offs</a></li>
       </ul>
     </nav>
@@ -43,36 +46,76 @@ permalink: /work/carrier-billing/
     <section class="case-section" aria-labelledby="b-context">
       <h2 id="b-context">Context</h2>
       <div class="prose">
-        <p>Carrier billing charges a subscription to the subscriber's phone bill through the mobile operator. Sam Media serves more than <strong>1.5 million subscribers</strong> on <strong>90 mobile network operators</strong> in 46 countries (its public figures). The platform behind it is a high-availability PHP system with RabbitMQ for asynchronous work, and I work on its operator integrations.</p>
+        <p>Carrier billing charges a subscription to the subscriber's phone bill through the mobile operator. Sam Media serves more than <strong>1.5 million subscribers</strong> on <strong>90 mobile network operators</strong> in 46 countries (its public figures). The platform behind it is a high-availability PHP system with RabbitMQ for asynchronous work, and I work on its international billing integrations.</p>
         <p>In this domain a bug is rarely a crash. It is a subscriber charged twice, or a renewal that quietly never happens. Both cost money and trust, and neither shows up as an error page, so correctness has to be designed in.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-flows">
+      <h2 id="b-flows">Payment flows</h2>
+      <div class="prose">
+        <p>I work on direct carrier billing integrations across the subscription lifecycle:</p>
+        <ul>
+          <li><strong>Sign-up with PIN verification</strong>, where the subscriber confirms before billing starts.</li>
+          <li><strong>Recurring payments and micro-billing</strong>, where one subscription produces many small charges over time.</li>
+          <li><strong>Payment callbacks</strong>, which can arrive late or more than once.</li>
+        </ul>
       </div>
     </section>
 
     <section class="case-section" aria-labelledby="b-dup">
       <h2 id="b-dup">Idempotency and concurrency</h2>
       <div class="prose">
-        <p>The same subscription request can arrive more than once: a retry, a repeated callback, or two workers handling related work at the same moment. I designed duplicate-subscription prevention in three independent layers, so a duplicate has to get past each of them:</p>
+        <p>The same payment event can arrive more than once: a retry, a repeated callback, or two workers handling related work at the same moment. The goal is that every event changes subscription state once, and consistently.</p>
+        <p>I work on the safeguards for this: idempotent handling of retries and repeated callbacks, concurrency control, and transactions that keep related writes together. The general pattern:</p>
         <ol class="layers layers-wide">
           {%- for l in b.layers %}
           <li><span class="mono dim" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><span class="layer-name">{{ l.name }}</span><span class="mono dim">{{ l.detail }}</span></li>
           {%- endfor %}
         </ol>
-        <p>The database constraint is the last line: whatever happens in application code, the database itself refuses the duplicate row. Each layer catches cases the others can miss.</p>
+        <p class="mini-note mono">Illustrative pattern, not the production design</p>
+        <p>I also documented a layered duplicate-prevention architecture as a proposal for further hardening. It is a design proposal, not a description of what runs in production.</p>
       </div>
     </section>
 
     <section class="case-section" aria-labelledby="b-queue">
-      <h2 id="b-queue">Asynchronous processing</h2>
+      <h2 id="b-queue">Messaging</h2>
       <div class="prose">
-        <p>Much of the billing flow runs through RabbitMQ. I worked on making those queue-based workflows more reliable, with failures visible in error tracking rather than lost silently.</p>
+        <p>Much of the billing flow runs as events on RabbitMQ. I work on that event processing, including retries, so failures are visible in error tracking rather than lost silently.</p>
+        <p>Subscribers are also reached by SMS. I work on SMPP-based SMS workflows, delivery reports and the reliability of the connections behind them.</p>
       </div>
     </section>
 
     <section class="case-section" aria-labelledby="b-tests">
       <h2 id="b-tests">Testing strategy</h2>
       <div class="prose">
-        <p>I led the build-out of the platform's automated PHPUnit suite, spanning its architectural layers.</p>
+        <p>I set out the PHPUnit coverage strategy for the platform and led its implementation across its architectural layers. Behat/Gherkin integration tests describe billing behaviour as readable scenarios, and regression testing and CI stability keep the suite worth trusting.</p>
         <p>On a live billing platform, tests are what make it safe to change anything else, including the idempotency work above.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-incidents">
+      <h2 id="b-incidents">Production incidents</h2>
+      <div class="prose">
+        <p>When billing misbehaves in production, I take the investigation end to end:</p>
+        <ol class="steps">
+          <li><strong>Investigate</strong> what happened.</li>
+          <li><strong>Find the root cause</strong> and fix it.</li>
+          <li><strong>Validate recovery</strong>, confirming the affected flows are healthy again.</li>
+          <li><strong>Analyse the revenue impact</strong>, so the business can decide what follows.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="b-platform">
+      <h2 id="b-platform">Platform work</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>MySQL 8 modernization</strong> of the data layer.</li>
+          <li><strong>Sensitive-data redaction.</strong></li>
+          <li><strong>Dependency auditing and observability.</strong></li>
+          <li><strong>Team standards:</strong> customer support API design, Docker-based workflows and documentation standards across repositories.</li>
+        </ul>
       </div>
     </section>
 
@@ -80,24 +123,19 @@ permalink: /work/carrier-billing/
       <h2 id="b-decisions">Engineering decisions and trade-offs</h2>
       <div class="decisions">
         <div class="decision">
-          <h3>Three layers instead of one check</h3>
-          <p>An application check alone fails under concurrency or when a new code path skips it. A database constraint alone turns every duplicate attempt into an exception. Together, the common case is stopped early and the rare case still cannot write bad data.</p>
-          <p class="trade"><span class="mono">Trade-off</span> Three places to keep consistent when subscription rules change.</p>
+          <h3>Treat every payment event as a possible repeat</h3>
+          <p>Callbacks and queue messages can be delivered more than once, so handling them has to be safe to run again rather than assume a single delivery.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Every flow needs a clear rule for "already applied", which adds design and test work.</p>
         </div>
         <div class="decision">
-          <h3>Let the database have the final say</h3>
-          <p>Application code changes often and new paths appear. A constraint in the database keeps protecting the data no matter which path writes it.</p>
-          <p class="trade"><span class="mono">Trade-off</span> Constraint violations must be handled as an expected outcome, not treated as crashes.</p>
-        </div>
-        <div class="decision">
-          <h3>Tests across layers, on a live system</h3>
-          <p>Tests span the platform's architectural layers, so a change in one part of the flow is checked against the rest.</p>
+          <h3>Unit and scenario tests together</h3>
+          <p>PHPUnit checks the logic in each layer; Behat/Gherkin scenarios check billing behaviour end to end in language the team can read.</p>
           <p class="trade"><span class="mono">Trade-off</span> Built while the platform kept running in production, so coverage grows step by step rather than all at once.</p>
         </div>
       </div>
     </section>
 
-    <p class="note case-note">The platform is proprietary, so this page leaves out internal names, architecture details, metrics and incidents.</p>
+    <p class="note case-note">The platform is proprietary, so this page leaves out internal names, partners, architecture details, metrics and incident specifics.</p>
     <a class="next-case" href="{{ '/work/ai-operations-agent/' | relative_url }}">
       <span class="mini-head mono">Next case study</span>
       <span class="next-title">An AI agent that gives every serious finding an owner <span aria-hidden="true">→</span></span>

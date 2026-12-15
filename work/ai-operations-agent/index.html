@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A production AI operations agent for a carrier-billing platform"
-description: "Case study: a least-privilege LLM agent that reviews billing health on a schedule, ranks findings by severity and gives each serious one a named owner."
+description: "Case study: a least-privilege LLM agent I own in production. It detects billing anomalies, ranks them by severity, gives each serious one a named owner and supports conversational investigations."
 permalink: /work/ai-operations-agent/
 redirect_from: /work/samurai/
 ---
@@ -14,7 +14,7 @@ redirect_from: /work/samurai/
     <h1>An AI agent that reads operational data and gives every serious finding an owner.</h1>
     <p class="case-lead">{{ f.summary }}</p>
     <dl class="case-facts">
-      <div><dt>Role</dt><dd>Designed and built it</dd></div>
+      <div><dt>Role</dt><dd>Built it and own it in production</dd></div>
       <div><dt>Where</dt><dd>Sam Media</dd></div>
       <div><dt>Status</dt><dd>In production</dd></div>
       <div><dt>Stack</dt><dd>{{ f.stack | join: ', ' }}</dd></div>
@@ -34,7 +34,7 @@ redirect_from: /work/samurai/
       <h2 class="mini-head mono">On this page</h2>
       <ul>
         <li><a href="#c-context">Context</a></li>
-        <li><a href="#c-built">What I built</a></li>
+        <li><a href="#c-built">What it does</a></li>
         <li><a href="#c-how">How a run works</a></li>
         <li><a href="#c-decisions">Decisions &amp; trade-offs</a></li>
         <li><a href="#c-sample">Sample report</a></li>
@@ -50,13 +50,13 @@ redirect_from: /work/samurai/
     </section>
 
     <section class="case-section" aria-labelledby="c-built">
-      <h2 id="c-built">What I built</h2>
+      <h2 id="c-built">What it does</h2>
       <div class="prose">
         <p>One agent with three jobs, all where the team already works:</p>
         <ul>
           <li><strong>Scheduled health report.</strong> Findings ranked red, orange and yellow. Serious findings name the responsible owner, and the agent follows their status until the finding is closed.</li>
           <li><strong>Incident context.</strong> When something fires, it adds context and a suggested next step for the engineer on it.</li>
-          <li><strong>Team questions.</strong> Engineering, QA and Customer Care ask in plain language and get answers grounded in operational data.</li>
+          <li><strong>Conversational investigations.</strong> Engineering, QA and Customer Care ask in plain language and get answers grounded in operational data.</li>
         </ul>
         <section class="arch-wrap" tabindex="0" aria-label="Illustrative architecture diagram, scrolls sideways on small screens"><svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-t arch-d">
           <title id="arch-t">Illustrative architecture</title>
@@ -92,8 +92,8 @@ redirect_from: /work/samurai/
       <div class="prose">
         <ol class="steps">
           <li><strong>Read.</strong> On a schedule, the agent queries operational data with read-only access.</li>
-          <li><strong>Investigate.</strong> It compares current billing behaviour with recent history and looks for what changed.</li>
-          <li><strong>Rank.</strong> Findings are graded red, orange or yellow, so the most expensive problem is read first.</li>
+          <li><strong>Detect.</strong> It compares current billing behaviour with recent history and looks for anomalies.</li>
+          <li><strong>Prioritize.</strong> Findings are graded red, orange or yellow, so the most expensive problem is read first.</li>
           <li><strong>Assign.</strong> Serious findings name the responsible owner.</li>
           <li><strong>Track.</strong> Owners reply in the thread, and the status of each finding is followed until it is closed.</li>
         </ol>

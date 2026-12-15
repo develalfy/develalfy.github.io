@@ -6,7 +6,7 @@ person:
   handle: develalfy
   initials: AE
   role: Senior Backend Engineer
-  focus: Production AI Systems
+  focus: Payments, Reliability & Production AI
   email: iam@develalfy.me
   github: develalfy
   linkedin: develalfy
@@ -20,9 +20,10 @@ hero:
   headline_1: <span class="nb">Backend systems</span> <span class="nb">at scale.</span>
   headline_2: <span class="nb">AI agents</span> <span class="nb">in production.</span>
   lead: >-
-    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience. At Sam
-    Media I work on the high-availability carrier-billing platform behind its
-    1.5M+ subscribers, and I build AI agents that help engineering teams run it.
+    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience in
+    payments, reliability and production AI systems. At Sam Media I work on
+    the carrier-billing platform behind its 1.5M+ subscribers, and I own the
+    AI operations agent that helps the team run it.
 
 # Company figures are Sam Media's own public numbers (sam-media.com/about-us).
 metrics:
@@ -40,18 +41,51 @@ metrics:
     context: Scrum Alliance credential
 
 # ── Selected work ─────────────────────────────────────────────
+billing:
+  name: Payments reliability on a carrier-billing platform
+  kind: Backend · Sam Media · proprietary
+  summary: >-
+    International direct carrier billing on a high-availability PHP and
+    RabbitMQ platform: recurring payments, PIN verification, micro-billing and
+    payment callbacks. The work is keeping money correct when requests retry,
+    arrive twice or fail halfway.
+  points:
+    - title: Idempotency and concurrency
+      detail: >-
+        Safeguards for retries, repeated callbacks and concurrent workers, so
+        a payment event changes subscription state once and consistently.
+    - title: Messaging and events
+      detail: >-
+        RabbitMQ event processing and SMPP-based SMS workflows, including
+        delivery reports and connection reliability.
+    - title: Testing and production ownership
+      detail: >-
+        PHPUnit coverage strategy, Behat/Gherkin integration tests and CI
+        stability, plus incident root-cause analysis and recovery validation.
+  stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL 8, SMPP, PHPUnit, Behat]
+  # Illustrative idempotency pattern, not the production design.
+  layers:
+    - name: Payment callback arrives
+      detail: maybe a retry
+    - name: Already applied?
+      detail: return the same result
+    - name: Apply once, in one transaction
+      detail: state + event
+
 featured:
   name: AI operations agent
   kind: Production AI agent · Sam Media · proprietary
   summary: >-
-    An LLM agent that reviews billing health on a schedule, ranks what it finds
-    by severity and gives each serious finding a named owner.
+    An LLM agent I own in production. It looks for anomalies in billing
+    health, ranks them by severity, gives each serious finding a named owner
+    and answers the team's investigation questions in plain language.
   problem: >-
     Billing signals were spread across many tools, and a finding without an
     owner is easy to miss.
   built: >-
     A least-privilege agent that reads operational data, writes a ranked
-    report for the team, and answers engineers' questions in plain language.
+    report for the team and supports conversational investigations. People
+    decide every action.
   outcome: >-
     In production. High-severity findings get a named owner and a tracked
     status.
@@ -59,7 +93,7 @@ featured:
   flow:
     - step: Read
       detail: least privilege, read-only
-    - step: Investigate
+    - step: Detect
       detail: compare with recent history
     - step: Rank
       detail: by severity
@@ -68,40 +102,13 @@ featured:
     - step: Track
       detail: until closed
 
-billing:
-  name: Billing reliability on a carrier platform
-  kind: Backend · Sam Media · proprietary
-  summary: >-
-    Carrier-billing integrations on a high-availability PHP and RabbitMQ
-    platform. The work is keeping money correct: idempotent subscription
-    flows, reliable asynchronous processing, and tests that make change safe.
-  points:
-    - title: Idempotency and concurrency
-      detail: >-
-        Designed layered duplicate-subscription prevention: an application
-        guard, a model-level lock and a database unique constraint.
-    - title: Asynchronous processing
-      detail: >-
-        Improved the reliability of queue-based billing workflows on RabbitMQ.
-    - title: Automated testing
-      detail: >-
-        Led the build-out of the PHPUnit suite across the platform, so billing
-        logic can change safely.
-  stack: [PHP, Symfony, Doctrine, RabbitMQ, MySQL, PHPUnit]
-  layers:
-    - name: Application guard
-      detail: application
-    - name: Model-level lock
-      detail: model
-    - name: Unique constraint
-      detail: database
-
 projects:
-  - name: AI merge-request reviewer
+  - name: AI merge-request review
     kind: AI in CI · Sam Media
     summary: >-
-      An LLM review step in the CI pipeline. Every merge request gets an
-      automated first pass with inline comments, before human review.
+      A core contributor to the team's AI code review initiative: an LLM
+      review step in GitLab CI that gives every merge request contextual
+      inline feedback before human review.
     stack: [GitLab CI, LLM]
   - name: AI Agent Skills Hub
     kind: Team enablement · Sam Media
@@ -119,16 +126,27 @@ experiences:
     time: 2022 — Present
     highlights:
       - >-
-        Work on carrier-billing integrations for a high-availability PHP and
-        RabbitMQ platform; Sam Media serves 1.5M+ subscribers on 90 mobile
-        operators.
+        Build international direct carrier billing integrations on a
+        high-availability PHP and RabbitMQ platform: recurring payments,
+        subscription lifecycle, PIN verification, micro-billing and payment
+        callbacks. Sam Media serves 1.5M+ subscribers on 90 mobile operators.
       - >-
-        Designed layered duplicate-subscription prevention and led the
-        build-out of the platform's automated PHPUnit suite.
+        Keep payment events correct under retries and concurrency with
+        idempotency safeguards, consistent transactions and reliable RabbitMQ
+        event processing; work on SMPP-based SMS workflows and delivery
+        reports.
       - >-
-        Built the team's production AI operations agent and AI merge-request
-        reviewer, and founded its AI Agent Skills Hub (see Selected work).
-    stack: PHP · Symfony · Doctrine · MySQL · PostgreSQL · RabbitMQ · GitLab CI
+        Set the PHPUnit coverage strategy and led its implementation, added
+        Behat/Gherkin integration tests and worked on CI stability.
+      - >-
+        Investigate production incidents end to end: root cause, recovery
+        validation and revenue impact analysis. Contributed to MySQL 8
+        modernization, sensitive-data redaction and dependency auditing.
+      - >-
+        Own the team's production AI operations agent, contribute to its AI
+        merge-request review in CI, and founded its AI Agent Skills Hub (see
+        Selected work).
+    stack: PHP · Symfony · Doctrine · MySQL 8 · PostgreSQL · RabbitMQ · SMPP · Docker · GitLab CI
 
   - role: Backend Developer & Squad Lead
     company: Areeb Group
@@ -174,36 +192,36 @@ earlier:
 
 # ── Expertise: capabilities, with how they are used ───────────
 expertise:
+  - area: Payments & billing
+    how: >-
+      Direct carrier billing, recurring payments, subscription lifecycle, PIN
+      verification, micro-billing and payment callbacks.
+    tools: Carrier billing (DCB) · payment gateways · mobile operator APIs
+  - area: Reliability & correctness
+    how: >-
+      Idempotency, concurrency, retries and transaction consistency, plus
+      incident root-cause analysis and recovery validation.
+    tools: MySQL 8 · RabbitMQ · Sentry · Grafana · Kibana
   - area: Backend engineering
     how: >-
       High-availability PHP services, from Laravel products to a Symfony and
-      Doctrine billing platform.
-    tools: PHP 8 · Laravel · Symfony · Doctrine
-  - area: Billing & integrations
+      Doctrine billing platform, and API design for internal teams.
+    tools: PHP 8 · Laravel · Symfony · Doctrine · REST APIs
+  - area: Messaging & data
     how: >-
-      Carrier billing (DCB), subscription billing, payment gateways and
-      mobile operator integrations.
-    tools: Mobile operator integrations · payment gateways
-  - area: Data & messaging
-    how: >-
-      The stores, queues and caches behind the billing flow, and warehouse
-      queries for analysis.
-    tools: MySQL · PostgreSQL · Redshift · RabbitMQ · Redis
+      Event processing on queues, SMPP-based SMS with delivery reports, and
+      warehouse queries for analysis.
+    tools: RabbitMQ · SMPP · MySQL · PostgreSQL · Redshift · Redis
   - area: AI agents & automation
     how: >-
       Least-privilege agents with human oversight, LLM review in CI, and agent
       skills shared across a team.
     tools: Claude · Claude Code · Cursor · n8n · Slack bots
-  - area: Testing & quality
+  - area: Testing & delivery
     how: >-
-      Automated test suites on live codebases, testing standards and code
-      review.
-    tools: PHPUnit · Mockery
-  - area: Infrastructure & observability
-    how: >-
-      CI/CD pipelines, containerised deploys, and the dashboards and error
-      tracking used during incidents.
-    tools: AWS · Docker · Linux · GitLab CI · Jenkins · Sentry · Grafana · Kibana
+      Coverage strategy, unit and Behat/Gherkin integration tests, regression
+      testing, CI stability and Docker-based workflows.
+    tools: PHPUnit · Behat · Mockery · Docker · GitLab CI · AWS
 
 education:
   degree: B.Sc. Computer Science
