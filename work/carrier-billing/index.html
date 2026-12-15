@@ -74,14 +74,14 @@ permalink: /work/carrier-billing/
           {%- endfor %}
         </ol>
         <p class="mini-note mono">Illustrative pattern, not the production design</p>
-        <p>I also documented a layered duplicate-prevention architecture as a proposal for further hardening. It is a design proposal, not a description of what runs in production.</p>
+        <p>I also documented a layered duplicate-prevention architecture. It is a design proposal, not a description of what runs in production.</p>
       </div>
     </section>
 
     <section class="case-section" aria-labelledby="b-queue">
       <h2 id="b-queue">Messaging</h2>
       <div class="prose">
-        <p>Much of the billing flow runs as events on RabbitMQ. I work on that event processing, including retries, so failures are visible in error tracking rather than lost silently.</p>
+        <p>Much of the billing flow runs as events on RabbitMQ. I work on that event processing, including retries.</p>
         <p>Subscribers are also reached by SMS. I work on SMPP-based SMS workflows, delivery reports and the reliability of the connections behind them.</p>
       </div>
     </section>
@@ -100,7 +100,7 @@ permalink: /work/carrier-billing/
         <p>When billing misbehaves in production, I take the investigation end to end:</p>
         <ol class="steps">
           <li><strong>Investigate</strong> what happened.</li>
-          <li><strong>Find the root cause</strong> and fix it.</li>
+          <li><strong>Find the root cause.</strong></li>
           <li><strong>Validate recovery</strong>, confirming the affected flows are healthy again.</li>
           <li><strong>Analyse the revenue impact</strong>, so the business can decide what follows.</li>
         </ol>
@@ -114,7 +114,7 @@ permalink: /work/carrier-billing/
           <li><strong>MySQL 8 modernization</strong> of the data layer.</li>
           <li><strong>Sensitive-data redaction.</strong></li>
           <li><strong>Dependency auditing and observability.</strong></li>
-          <li><strong>Team standards:</strong> customer support API design, Docker-based workflows and documentation standards across repositories.</li>
+          <li><strong>Customer support API design</strong>, Docker workflows and cross-repository documentation standards.</li>
         </ul>
       </div>
     </section>
@@ -130,7 +130,7 @@ permalink: /work/carrier-billing/
         <div class="decision">
           <h3>Unit and scenario tests together</h3>
           <p>PHPUnit checks the logic in each layer; Behat/Gherkin scenarios check billing behaviour end to end in language the team can read.</p>
-          <p class="trade"><span class="mono">Trade-off</span> Built while the platform kept running in production, so coverage grows step by step rather than all at once.</p>
+          <p class="trade"><span class="mono">Trade-off</span> Two kinds of tests to keep current when billing rules change.</p>
         </div>
       </div>
     </section>

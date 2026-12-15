@@ -30,12 +30,12 @@ layout: default
       </div>
       <!-- Tab roles are added by site.js; without JS only the first demo shows. -->
       <div class="console-tabs">
-        <button type="button" id="tab-hunt" aria-controls="panel-hunt" aria-selected="true"><span class="mono dim">01</span> Anomaly hunt</button>
+        <button type="button" id="tab-hunt" aria-controls="panel-hunt" aria-selected="true"><span class="mono dim">01</span> Health report</button>
         <button type="button" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1"><span class="mono dim">02</span> MR review</button>
-        <button type="button" id="tab-alert" aria-controls="panel-alert" aria-selected="false" tabindex="-1"><span class="mono dim">03</span> Alert triage</button>
+        <button type="button" id="tab-alert" aria-controls="panel-alert" aria-selected="false" tabindex="-1"><span class="mono dim">03</span> Incident context</button>
       </div>
       <div class="console-panels">
-<pre class="panel is-active" id="panel-hunt"><code><span class="l" style="--i:0"><b class="p">$</b> agent report --since 24h</span>
+<pre class="panel is-active" id="panel-hunt"><code><span class="l" style="--i:0"><b class="p">$</b> agent report</span>
 <span class="l" style="--i:1"><b class="ok">✓</b> sources connected <i>· read-only</i></span>
 <span class="l" style="--i:2"><b class="ok">✓</b> logs and databases analysed</span>
 <span class="l" style="--i:3"><b class="ok">✓</b> 3 anomalies ranked</span>
@@ -59,15 +59,15 @@ layout: default
 <span class="l" style="--i:9"> </span>
 <span class="l" style="--i:10"><b class="ok">✓</b> 2 inline comments posted</span>
 <span class="l" style="--i:11"><i>  ready for human review</i></span></code></pre>
-<pre class="panel" id="panel-alert"><code><span class="l" style="--i:0"><b class="red">▲</b> FIRING  callback_latency_p95 &gt; 2s</span>
-<span class="l" style="--i:1"><i>          gateway-b · 02:14 UTC</i></span>
+<pre class="panel" id="panel-alert"><code><span class="l" style="--i:0"><b class="red">▲</b> alert  callback latency high</span>
+<span class="l" style="--i:1"><i>         service-b · synthetic</i></span>
 <span class="l" style="--i:2"> </span>
 <span class="l" style="--i:3"><b class="p">agent</b> › likely cause</span>
-<span class="l" style="--i:4">  gateway-b timeouts since 02:10</span>
+<span class="l" style="--i:4">  service-b timeouts, recent</span>
 <span class="l" style="--i:5"><i>  errors: 340 events, 1 signature</i></span>
 <span class="l" style="--i:6"> </span>
 <span class="l" style="--i:7"><b class="p">agent</b> › next step</span>
-<span class="l" style="--i:8">  check gateway-b status, then the</span>
+<span class="l" style="--i:8">  check service-b status, then the</span>
 <span class="l" style="--i:9">  retry queue depth</span>
 <span class="l" style="--i:10"> </span>
 <span class="l" style="--i:11"><b class="ok">✓</b> next step posted in the thread</span></code></pre>

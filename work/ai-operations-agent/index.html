@@ -3,7 +3,6 @@ layout: default
 title: "A production AI operations agent for a carrier-billing platform"
 description: "Case study: a least-privilege LLM agent I own in production. It detects billing anomalies, ranks them by severity, gives each serious one a named owner and supports conversational investigations."
 permalink: /work/ai-operations-agent/
-redirect_from: /work/samurai/
 ---
 {%- assign f = site.data.data.featured -%}
 {%- assign words = page.content | strip_html | number_of_words | plus: 199 -%}{%- assign mins = words | divided_by: 200 -%}

@@ -31,8 +31,8 @@ metrics:
     label: years in production
     context: PHP backends since 2013
   - value: 1.5M+
-    label: subscribers
-    context: Sam Media, public figure
+    label: subscribers at Sam Media
+    context: company's public figure
   - value: "90"
     label: mobile operators
     context: in 46 countries, Sam Media
@@ -210,13 +210,13 @@ expertise:
   - area: Messaging & data
     how: >-
       Event processing on queues, SMPP-based SMS with delivery reports, and
-      warehouse queries for analysis.
-    tools: RabbitMQ · SMPP · MySQL · PostgreSQL · Redshift · Redis
+      the relational stores and caches behind them.
+    tools: RabbitMQ · SMPP · MySQL · PostgreSQL · Redis
   - area: AI agents & automation
     how: >-
       Least-privilege agents with human oversight, LLM review in CI, and agent
       skills shared across a team.
-    tools: Claude · Claude Code · Cursor · n8n · Slack bots
+    tools: Claude Code · Cursor · n8n · Slack bots
   - area: Testing & delivery
     how: >-
       Coverage strategy, unit and Behat/Gherkin integration tests, regression
