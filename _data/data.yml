@@ -22,8 +22,9 @@ hero:
   lead: >-
     I'm Ashraf, a Senior Backend Engineer with 13+ years of experience in
     payments, reliability and production AI systems. At Sam Media I work on
-    the carrier-billing platform behind its 1.5M+ subscribers, and I own the
-    AI operations agent that helps the team run it.
+    the carrier-billing platform behind its 1.5M+ subscribers, and I designed,
+    implemented and maintain the AI operations solution that helps the team
+    run it.
 
 # Company figures are Sam Media's own public numbers (sam-media.com/about-us).
 metrics:
@@ -58,7 +59,7 @@ billing:
       detail: >-
         RabbitMQ event processing and SMPP-based SMS workflows, including
         delivery reports and connection reliability.
-    - title: Testing and production ownership
+    - title: Testing and incidents
       detail: >-
         PHPUnit coverage strategy, Behat/Gherkin integration tests and CI
         stability, plus incident root-cause analysis and recovery validation.
@@ -76,7 +77,8 @@ featured:
   name: AI operations agent
   kind: Production AI agent · Sam Media · proprietary
   summary: >-
-    An LLM agent I own in production. It looks for anomalies in billing
+    A production AI operations solution I designed, implemented and maintain.
+    Built on an LLM agent, it looks for anomalies in billing
     health, ranks them by severity, gives each serious finding a named owner
     and answers the team's investigation questions in plain language.
   problem: >-
@@ -106,10 +108,11 @@ projects:
   - name: AI merge-request review
     kind: AI in CI · Sam Media
     summary: >-
-      A core contributor to the team's AI code review initiative: an LLM
-      review step in GitLab CI that gives every merge request contextual
-      inline feedback before human review.
-    stack: [GitLab CI, LLM]
+      I implemented the GitLab integration and am a core contributor to the
+      broader AI code review initiative: an LLM review step in GitLab CI that
+      gives every merge request contextual inline feedback before human
+      review.
+    stack: [GitLab CI, n8n, LLM]
   - name: AI Agent Skills Hub
     kind: Team enablement · Sam Media
     summary: >-
@@ -143,9 +146,10 @@ experiences:
         validation and revenue impact analysis. Contributed to MySQL 8
         modernization, sensitive-data redaction and dependency auditing.
       - >-
-        Own the team's production AI operations agent, contribute to its AI
-        merge-request review in CI, and founded its AI Agent Skills Hub (see
-        Selected work).
+        Designed, implemented and maintain the team's production AI operations
+        solution; implemented the GitLab integration for its AI code review as
+        a core contributor to that initiative; founded its AI Agent Skills Hub
+        (see Selected work).
     stack: PHP · Symfony · Doctrine · MySQL 8 · PostgreSQL · RabbitMQ · SMPP · Docker · GitLab CI
 
   - role: Backend Developer & Squad Lead
