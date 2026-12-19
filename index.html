@@ -84,9 +84,9 @@ layout: default
           <div><dt>received</dt><dd data-stat="received">0</dd></div>
           <div><dt>applied</dt><dd data-stat="applied">0</dd></div>
           <div><dt>ignored duplicates</dt><dd data-stat="ignored">0</dd></div>
-          <div><dt>subscription</dt><dd data-stat="state">pending</dd></div>
+          <div><dt>status</dt><dd data-stat="state">pending</dd></div>
         </dl>
-        <ol class="idem-log mono" aria-live="polite" aria-label="Event log"></ol>
+        <ol class="idem-log mono" aria-live="polite"></ol>
         <p class="layers-out mono"><span class="ok">✓</span> a retry returns the same result</p>
       </figure>
     </article>
@@ -193,6 +193,7 @@ layout: default
     </article>
 
 
+      <div class="projects">
       {%- assign mr = d.projects[0] %}
       <article class="project">
         <p class="kind mono">{{ mr.kind }}</p>
