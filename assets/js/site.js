@@ -72,6 +72,16 @@
     if (e.key === 'Escape' && m) { m.open = false; m.querySelector('summary').focus(); }
   });
 
+  // Tap outside the open mobile menu closes it.
+  document.addEventListener('click', e => {
+    const m = document.querySelector('.menu[open]');
+    if (m && !m.contains(e.target)) m.open = false;
+  });
+
+  // Falcon light pulse: once after load so it never competes with first paint; CSS replays it on hover.
+  const art = document.querySelector('.hero-art');
+  if (art) addEventListener('load', () => setTimeout(() => art.classList.add('is-pulsing'), 250));
+
   // Print the full timeline.
   addEventListener('beforeprint', () => document.querySelectorAll('details.earlier').forEach(d => { d.open = true; }));
 })();

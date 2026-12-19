@@ -1,5 +1,5 @@
 <picture class="falcon">
-  <source type="image/avif" srcset="{{ '/assets/brand/falcon-640.avif' | relative_url }} 640w, {{ '/assets/brand/falcon-1120.avif' | relative_url }} 1120w" sizes="{{ include.sizes | default: '(min-width: 64em) 24rem, 18rem' }}">
-  <source type="image/webp" srcset="{{ '/assets/brand/falcon-640.webp' | relative_url }} 640w, {{ '/assets/brand/falcon-1120.webp' | relative_url }} 1120w" sizes="{{ include.sizes | default: '(min-width: 64em) 24rem, 18rem' }}">
-  <img src="{{ '/assets/brand/falcon-640.png' | relative_url }}" width="1254" height="1254" alt="" decoding="async"{% if include.priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  <source type="image/avif" srcset="{{ '/assets/brand/falcon-400.avif' | relative_url }} 400w, {{ '/assets/brand/falcon-640.avif' | relative_url }} 640w, {{ '/assets/brand/falcon-1120.avif' | relative_url }} 1120w" sizes="{{ include.sizes | default: '(min-width: 64em) 24rem, 14rem' }}">
+  <source type="image/webp" srcset="{{ '/assets/brand/falcon-400.webp' | relative_url }} 400w, {{ '/assets/brand/falcon-640.webp' | relative_url }} 640w, {{ '/assets/brand/falcon-1120.webp' | relative_url }} 1120w" sizes="{{ include.sizes | default: '(min-width: 64em) 24rem, 14rem' }}">
+  <img src="{{ '/assets/brand/falcon-640.png' | relative_url }}" width="640" height="640" alt="" decoding="async"{% if include.priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
 </picture>

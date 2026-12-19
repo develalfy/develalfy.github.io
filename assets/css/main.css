@@ -138,9 +138,8 @@ main:focus { outline: none; }
 
 /* ── hero ────────────────────────────────────────── */
 .hero { padding-top: clamp(2.5rem, 6vh, 4.5rem); }
-.hero-grid { display: grid; gap: var(--s6); align-items: center; grid-template-areas: "copy" "art" "metrics" "console"; }
+.hero-grid { display: grid; gap: var(--s6); align-items: center; }
 .hero-copy { grid-area: copy; } .hero-art { grid-area: art; } .console { grid-area: console; } .hero-grid > .metrics { grid-area: metrics; margin-top: 0; }
-@media (min-width: 64em) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "copy art" "metrics metrics" "console console"; column-gap: var(--s7); row-gap: var(--s7); } .hero-grid > .metrics { margin-top: var(--s2); } }
 
 .kicker { margin-top: var(--s5); color: var(--text-2); font-size: var(--fs-sm); }
 .kicker strong { color: var(--text); font-weight: 600; }
@@ -248,8 +247,8 @@ main:focus { outline: none; }
 .mini { margin-block: var(--s2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-sunken); overflow: hidden; }
 .mini pre { padding: var(--s3) var(--s4); font-size: .75rem; line-height: 1.7; color: var(--text-2); overflow-x: auto; }
 .mini-diff .add { color: var(--ok); }
-.mini-comment { margin: 0 var(--s3) var(--s3); padding: var(--s3); font-size: .8125rem; line-height: 1.5; color: var(--text-2); border-left: 2px solid var(--orange); background: rgba(255, 164, 92, .06); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
-.mini-comment .mono { display: block; font-size: var(--fs-xs); color: var(--orange); margin-bottom: 2px; }
+.mini-comment { margin: 0 var(--s3) var(--s3); padding: var(--s3); font-size: .8125rem; line-height: 1.5; color: var(--text-2); border-left: 2px solid var(--gold); background: rgba(212, 175, 55, .06); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.mini-comment .mono { display: block; font-size: var(--fs-xs); color: var(--honey); margin-bottom: 2px; }
 .mini-comment code { font-size: .75rem; color: var(--text); }
 
 /* experience */
@@ -399,7 +398,7 @@ main:focus { outline: none; }
 .decision h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -.01em; }
 .decision p { color: var(--text-2); font-size: var(--fs-sm); }
 .trade { padding-top: var(--s2); border-top: 1px dashed var(--line-strong); }
-.trade .mono { display: inline-block; margin-right: .5em; font-size: var(--fs-xs); color: var(--orange); text-transform: uppercase; letter-spacing: .06em; }
+.trade .mono { display: inline-block; margin-right: .5em; font-size: var(--fs-xs); color: var(--honey); text-transform: uppercase; letter-spacing: .06em; }
 .inline-link { color: var(--text); border-bottom: 1px solid var(--line-strong); }
 .inline-link:hover { border-color: var(--accent); }
 .layers-wide { max-width: 32rem; }
@@ -427,7 +426,6 @@ main:focus { outline: none; }
 .flow-index { border-color: rgba(212, 175, 55, .35); }
 .feature, .project { transition: border-color var(--dur) var(--ease); }
 .feature:has(a:hover), .project:has(a:hover) { border-color: rgba(212, 175, 55, .4); }
-.inline-link { border-bottom-color: rgba(212, 175, 55, .5); }
 
 /* ── case study: outcomes, toc, next ───────────────── */
 .case-outcomes { margin-top: var(--s7); }
@@ -453,28 +451,12 @@ main:focus { outline: none; }
 .nav a[aria-current="page"]::after { content: ""; display: block; height: 1px; margin-top: 2px; background: var(--accent); }
 .layers li { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
 
-/* ── brand identity: AE mark, blueprint grid, circuit traces ─────────── */
+/* ── diagram paper, connectors ─────────── */
 :root {
   --grid-line: var(--blue-line);
   --blueprint: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
 }
-.mark { width: 32px; height: auto; }
-.brand:hover .mark { filter: brightness(1.12); }
 
-/* hero: faint blueprint grid behind the console, fading out */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: -3.75rem 0 0;
-  background-image: var(--blueprint); background-size: 32px 32px; background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 78% 30%, #000 5%, transparent 70%);
-          mask-image: radial-gradient(ellipse 45% 60% at 78% 30%, #000 5%, transparent 70%);
-  pointer-events: none;
-}
-/* section eyebrows: a short trace with an end node */
-.eyebrow::after {
-  content: ""; width: 64px; height: 9px; flex: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='9' fill='none'%3E%3Cpath d='M0 7.5H30l6-6H59' stroke='%23D4AF37' stroke-opacity='.45'/%3E%3Ccircle cx='60.5' cy='1.5' r='1.5' fill='%23D4AF37' fill-opacity='.8'/%3E%3C/svg%3E") no-repeat;
-}
 
 /* diagrams sit on blueprint paper */
 .feature-visual { background-color: var(--bg-sunken); background-image: var(--blueprint); background-size: 20px 20px; background-position: -1px -1px; }
@@ -485,7 +467,6 @@ main:focus { outline: none; }
 .prose .layers li + li::before { content: ""; left: 1.6rem; top: calc(-1 * var(--s2) - 1px); width: 1px; height: var(--s2); background: rgba(212, 175, 55, .45); }
 .arch { background: var(--bg-sunken); }
 
-@media print { .hero::before, .eyebrow::after { display: none; } }
 .mini-note { margin: 0; padding: var(--s2) var(--s4); border-top: 1px solid var(--line); font-size: .6875rem; color: var(--text-3); }
 
 /* ── brand kit v3: falcon emblem, Manrope display, chip pulse ─────────── */
@@ -536,11 +517,13 @@ html { scroll-padding-top: 6rem; }
 .traces { position: absolute; z-index: -1; width: 108%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
 @media (max-width: 63.99em) { .traces { width: 105%; } }
 /* 1.5s light pulse from the chest chip along the wing traces, once on load and on hover */
-.pulse { stroke-dasharray: 6 94; stroke-dashoffset: 6; opacity: 0; filter: drop-shadow(0 0 4px #ffba32); animation: beam 1.5s ease-out .35s 1 both; }
-.hero-art:hover .pulse { animation-name: beam-again; animation-delay: 0s; }
+.pulse { stroke-dasharray: 6 94; stroke-dashoffset: 6; opacity: 0; filter: drop-shadow(0 0 4px #ffba32); }
+.is-pulsing .pulse { animation: beam 1.5s ease-out 0s 1 both; }
+.is-pulsing:hover .pulse { animation: beam 1.5s ease-out 0s 1 both, beam-again 1.5s ease-out 0s 1 both; }
 @keyframes beam { from { stroke-dashoffset: 6; opacity: 1; } to { stroke-dashoffset: -98; opacity: 0; } }
 @keyframes beam-again { from { stroke-dashoffset: 6; opacity: 1; } to { stroke-dashoffset: -98; opacity: 0; } }
-.hero-art::after { content: ""; position: absolute; top: 57%; left: 50%; width: 2.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 2px; background: #fff5b0; box-shadow: 0 0 20px 7px #ffce45; opacity: 0; animation: flash .65s ease-out .35s; }
+.hero-art::after { content: ""; position: absolute; top: 57%; left: 50%; width: 2.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 2px; background: #fff5b0; box-shadow: 0 0 20px 7px #ffce45; opacity: 0; }
+.is-pulsing::after { animation: flash .65s ease-out; }
 @media (max-width: 63.99em) { .hero-art::after { top: 58%; } }
 @keyframes flash { 0%, 100% { opacity: 0; } 35% { opacity: .9; } }
 
@@ -556,7 +539,6 @@ html { scroll-padding-top: 6rem; }
 .section { padding-top: clamp(4rem, 9vw, 6.5rem); }
 .section::before { content: ""; display: block; max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto clamp(3rem, 6vw, 4.5rem); height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .22) 30%, rgba(212, 175, 55, .22) 70%, transparent); }
 @media (max-width: 75.99em) { .section::before { margin-inline: var(--gutter); } }
-.section .eyebrow::after { content: none; }
 .eyebrow { color: var(--silver); letter-spacing: .14em; }
 .eyebrow span { color: var(--honey); }
 
@@ -579,7 +561,7 @@ html { scroll-padding-top: 6rem; }
 
 /* case studies and 404 share the blue light */
 .case, .lost { position: relative; isolation: isolate; }
-.case::before { content: ""; position: absolute; z-index: -1; top: -4.5rem; right: 0; width: min(56rem, 90vw); height: 34rem; background: radial-gradient(closest-side, rgba(16, 52, 166, .2), rgba(15, 56, 110, .14) 55%, transparent); pointer-events: none; }
+.case::before { content: ""; position: absolute; z-index: -1; top: -6rem; left: -10rem; width: min(56rem, 90vw); height: 34rem; background: radial-gradient(closest-side, rgba(16, 52, 166, .2), rgba(15, 56, 110, .14) 55%, transparent); pointer-events: none; }
 .lost { justify-items: start; }
 .lost .falcon { width: min(14rem, 56vw); margin-bottom: var(--s3); position: relative; }
 .lost .falcon::before { content: ""; position: absolute; z-index: -1; inset: -25%; background: radial-gradient(closest-side, rgba(16, 52, 166, .3), rgba(15, 56, 110, .25) 55%, transparent); }
@@ -589,7 +571,29 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none !important; opacity: 0; } .hero-art::after { animation: none !important; } }
-@media print { body { display: block; } .hero-art, .chip-divider, .section::before, .brand-ar { display: none !important; } .mark { width: 32px; height: 32px; } }
-.hero::before { content: none; }   /* kit: blue light only, no grid behind the copy */
+@media print { :root { --ivory: #111; --gold: #333; --honey: #333; --silver: #555; --panel: #fff; } body { display: block; } .hero-art, .chip-divider, .section::before, .brand-ar { display: none !important; } }
 @media (min-width: 48em) { .console-tabs { gap: var(--s5); padding-inline: var(--s5); } .console-tabs button { flex: 0 0 auto; padding-inline: 0; } }
 @media (max-width: 29.99em) { .layers li { grid-template-columns: 1.5rem minmax(0, 1fr); row-gap: 2px; } .layers li > .dim:last-child { grid-column: 2; } }
+@media (max-width: 63.99em) { .headline { font-size: clamp(1.875rem, 9.4cqi, var(--fs-3xl)); } }   /* Manrope runs wider than Geist; keep "in production." inside 320–390px columns */
+
+/* ── review round (brand, UX, technical) ─────────── */
+.eyebrow::after { content: none; }
+@media (min-width: 64em) { .lost { justify-items: center; text-align: center; } }
+/* mobile: short screens put the CTAs straight under the headline */
+@media (max-width: 35.99em) and (max-height: 47.5em), (max-height: 30em) {
+  .hero { padding-top: var(--s5); }
+  .hero-copy { display: flex; flex-direction: column; }
+  .actions { order: 1; margin-top: var(--s5); }
+  .lead, .hero-meta { order: 2; }
+}
+@media (max-width: 63.99em) { .site-header .brand-ar { display: none; } }
+/* nav jumps land on the section label, not on the divider above it */
+.section { scroll-margin-top: calc(-1 * (clamp(4rem, 9vw, 6.5rem) + clamp(3rem, 6vw, 4.5rem))); }
+@media (max-height: 30em) { .site-header { position: relative; } html { scroll-padding-top: 1rem; } .section { scroll-margin-top: 0; } }
+.case-back { min-height: 44px; align-items: center; margin-bottom: var(--s4); }
+.hero-meta a, .contact-links a, .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.mini-note, .flow-index { font-size: var(--fs-xs); }
+/* keep the pulse repaint on its own layer, away from the falcon bitmap and the page */
+.traces { will-change: transform; }
+.hero-art::after { will-change: opacity; }
+.hero-art img { filter: none; }   /* kit's saturate(.85) is baked into the falcon-*.avif/webp/png files */

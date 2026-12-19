@@ -4,7 +4,7 @@ env -u PYTHONPATH python3 _brand/build.py
 Icons (favicon.ico, favicon-32.png, apple-touch-icon.png, header-falcon.png)
 come from the owner's Alfy-Falcon kit as supplied; don't regenerate them here.
 Web sizes of the hero falcon: falcon-{640,1120}.{avif,webp} + falcon-640.png,
-resized from _brand/source/falcon-kit.png with PIL (LANCZOS; webp q86, avif q70).
+resized from _brand/source/falcon-kit.png with PIL: ImageEnhance.Color(.85) on RGB (the kit's saturate filter, baked in), LANCZOS, webp q86, avif q70, sizes 400/640/1120.
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright
