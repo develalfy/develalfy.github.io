@@ -13,9 +13,9 @@ GOLD, HONEY, BLUE, LAPIS, INK = '#d4af37', '#e8ca78', '#0f386e', '#1034a6', '#0b
 # Left-wing feathers (mirrored for the right): root centre, tip centre, root width, tip width.
 # Broad blades fanning from the shoulder, like the kit's five tiers merged to four (two at micro size).
 FEATHERS = {
-    'compact': [((50, 46), (5, 9), 9, 13), ((48, 56), (3, 30), 9, 13),
-                ((48, 65), (7, 50), 8, 12), ((50, 74), (17, 68), 7, 10)],
-    'micro':   [((50, 48), (4, 12), 17, 24), ((50, 66), (8, 48), 14, 20)],
+    'compact': [((50, 46), (7, 16), 12, 8), ((48, 56), (3, 33), 12, 8),
+                ((48, 65), (7, 51), 11, 7), ((50, 74), (18, 68), 10, 6)],
+    'micro':   [((50, 48), (6, 16), 24, 14), ((50, 66), (9, 50), 20, 12)],
 }
 
 
@@ -68,22 +68,20 @@ def svg(kind, tile=False):
     for f in (lambda q: q, mirror):
         out.append(poly(f(cov), fill=BLUE, stroke=GOLD, stroke_width=2.6 if c else 3.5, stroke_linejoin='round'))
     # body shield down to the tail point
-    body = [(64, 58), (72, 62), (74, 75), (71, 94), (64, 119), (57, 94), (54, 75), (56, 62)]
+    body = [(64, 58), (72, 62), (74, 75), (70, 90), (64, 110), (58, 90), (54, 75), (56, 62)]
     out.append(poly(body, fill=LAPIS, stroke=GOLD, stroke_width=3 if c else 4, stroke_linejoin='round'))
     if c:
-        out.append(f'<path d="M58 99 L64 105 L70 99 M60 108 L64 112 L68 108" fill="none" stroke="{GOLD}" stroke-width="2.4" stroke-linejoin="round"/>')
-        out.append(f'<rect x="59" y="70" width="10" height="10" rx="1.5" fill="{INK}" stroke="{HONEY}" stroke-width="2"/>')
-        out.append(f'<rect x="62.5" y="73.5" width="3" height="3" fill="{HONEY}"/>')
+        out.append(f'<path d="M59 92 L64 97 L69 92 M61 100 L64 103 L67 100" fill="none" stroke="{GOLD}" stroke-width="2.4" stroke-linejoin="round"/>')
     # head, facing right: small skull, hooked beak, eye and the falcon's cheek mark
     head = 'M59 63 C57 55 57 48 60 43 C63 39 68 38 72 39 C76 40 78 42 80 45 L80 53 L75 54 C72 57 71 60 71 63 Z'
-    out.append(f'<path d="{head}" fill="{BLUE}" stroke="{GOLD}" stroke-width="{2.6 if c else 3.6}" stroke-linejoin="round"/>')
+    out.append(f'<path d="{head}" fill="{HONEY}" stroke="{INK}" stroke-width="{2.6 if c else 3.6}" stroke-linejoin="round"/>')
     beak = 'M77 43 C83 42 87 45 88 50 C88 53 87 55 85 57 L84 53 L78 54 Z'
-    out.append(f'<path d="{beak}" fill="{GOLD}" stroke="{INK}" stroke-width="1.4" stroke-linejoin="round" paint-order="stroke"/>')
+    out.append(f'<path d="{beak}" fill="{GOLD}" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke"/>')
     if c:
-        out.append(f'<path d="M68 49 L66 57" stroke="{GOLD}" stroke-width="2.2" stroke-linecap="round"/>')
-        out.append(f'<circle cx="72" cy="45" r="2" fill="{HONEY}"/>')
+        out.append(f'<path d="M69 48 L66 58" stroke="{BLUE}" stroke-width="3.2" stroke-linecap="round"/>')
+        out.append(f'<circle cx="72" cy="45" r="2.4" fill="{INK}"/>')
     else:
-        out.append(f'<circle cx="71" cy="47" r="3" fill="{HONEY}"/>')
+        out.append(f'<circle cx="71" cy="47" r="3.2" fill="{INK}"/>')
     if tile:
         out.append('</g>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-hidden="true">'
