@@ -42,7 +42,7 @@ metrics:
 
 # ── Selected work ─────────────────────────────────────────────
 billing:
-  headline: A payment event changes state once, however often it arrives.
+  headline: One payment. Multiple callbacks. One state change.
   name: Payments reliability on a carrier-billing platform
   kind: Backend · Sam Media · proprietary
   summary: >-
@@ -53,8 +53,7 @@ billing:
   points:
     - title: Idempotency and concurrency
       detail: >-
-        Safeguards for retries, repeated callbacks and concurrent workers, so
-        a payment event changes subscription state once and consistently.
+        Safeguards for retries, repeated callbacks and concurrent workers.
     - title: Messaging and events
       detail: >-
         RabbitMQ event processing and SMPP-based SMS workflows, including
@@ -111,7 +110,7 @@ projects:
     summary: >-
       I implemented the GitLab integration and am a core contributor to the
       broader AI code review initiative: an LLM review step in GitLab CI that
-      gives every merge request contextual inline feedback before human
+      adds contextual inline feedback to merge requests before human
       review.
     stack: [GitLab CI, n8n, LLM]
   - name: AI Agent Skills Hub
@@ -231,14 +230,20 @@ expertise:
 # Short, generic principles; no claims or metrics.
 principles:
   - title: Design for retries
+    link: Try the simulation
+    href: /#idempotency-demo
     text: >-
       Callbacks, jobs and messages can arrive twice. The second delivery
       must return the same result as the first.
   - title: Give AI boundaries
+    link: How the AI agent works
+    href: /work/ai-operations-agent/#c-how
     text: >-
       Least privilege, read-only access to data, and a person who decides
       every action.
   - title: Test what matters
+    link: Testing strategy
+    href: /work/carrier-billing/#b-tests
     text: >-
       Cover the money paths and the failure modes first, then keep the suite
       stable in CI.

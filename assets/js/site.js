@@ -103,7 +103,7 @@
     };
     const reset = () => {
       applied = new Map(); stats = { received: 0, applied: 0, ignored: 0, state: 'pending' }; last = null; seq = 0;
-      log.replaceChildren(); layers.forEach(l => l.classList.remove('is-hit', 'is-stop')); render();
+      log.replaceChildren(); $('.idem-burst').replaceChildren(); layers.forEach(l => l.classList.remove('is-hit', 'is-stop')); render();
     };
     // The whole idea in one function: look up the event id before changing anything.
     const receive = id => {
@@ -120,6 +120,16 @@
       if (a === 'send') receive(last = `evt_${(0x7f3a + ++seq * 0x1d).toString(16)}`);
       if (a === 'replay' && last) receive(last);
       if (a === 'reset') reset();
+      if (a === 'burst') {  // educational: the dedupe check is the same whichever delivery wins the race
+        reset();
+        const id = last = `evt_${(0x9b10 + ++seq * 0x1d).toString(16)}`;
+        const burst = $('.idem-burst');
+        burst.replaceChildren(...Array.from({ length: 10 }, (_, i) => {
+          receive(id);
+          const li = document.createElement('li'); li.style.setProperty('--i', i); if (!i) li.className = 'won'; return li;
+        }));
+        log.replaceChildren(); write('burst', `10 concurrent deliveries of ${id} → 1 applied, 9 ignored`);
+      }
     });
     reset();
   }

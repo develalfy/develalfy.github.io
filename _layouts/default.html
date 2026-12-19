@@ -11,9 +11,10 @@
   <link rel="preload" href="{{ '/assets/fonts/Manrope-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/AENameArabic-Medium.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 24x24 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v={{ site.time | date: '%s' }}" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/brand/falcon-micro.svg' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   {%- if page.url == '/404.html' %}
   <meta name="robots" content="noindex">
@@ -64,7 +65,7 @@
     <div class="progress" aria-hidden="true"></div>
     <div class="wrap header-inner">
       <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ p.name }}, home">
-        <span class="mark-wrap"><img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="64" height="64" alt=""></span>
+        <span class="mark-wrap"><img class="mark" src="{{ '/assets/brand/falcon-mark.svg' | relative_url }}?v={{ site.time | date: '%s' }}" width="64" height="64" alt=""></span>
         <span class="brand-name">{{ p.name }}</span>
         <span class="brand-ar" lang="ar" dir="rtl">أشرف الألفي</span>
       </a>
@@ -94,7 +95,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="48" height="48" alt="" loading="lazy">
+        <img class="mark" src="{{ '/assets/brand/falcon-mark.svg' | relative_url }}?v={{ site.time | date: '%s' }}" width="48" height="48" alt="" loading="lazy">
         <p><span class="brand-name">{{ p.name }}</span> <span class="brand-ar" lang="ar" dir="rtl">أشرف الألفي</span><br><span class="mono muted">© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</span></p>
       </div>
       <ul class="footer-links">
