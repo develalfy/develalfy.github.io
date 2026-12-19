@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#111111">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.className = 'js'</script>
 
@@ -89,7 +89,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="mono muted">© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</p>
+      <p class="footer-brand mono muted">{% include monogram.svg %}<span>© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</span></p>
       <ul class="footer-links">
         <li><a href="https://github.com/{{ p.github }}" rel="me">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}/" rel="me">LinkedIn</a></li>
