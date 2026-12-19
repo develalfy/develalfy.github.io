@@ -82,6 +82,60 @@
   const art = document.querySelector('.hero-art');
   if (art) addEventListener('load', () => setTimeout(() => art.classList.add('is-pulsing'), 250));
 
+  // Idempotency demo (synthetic): a callback is applied once; replaying its id returns the stored result.
+  const demo = document.querySelector('.idem');
+  if (demo) {
+    const $ = s => demo.querySelector(s);
+    const log = $('.idem-log'), replayBtn = $('[data-idem="replay"]');
+    const layers = [...demo.querySelectorAll('.layers li')];
+    let applied, stats, last, seq;
+    const render = () => {
+      for (const k in stats) $(`[data-stat="${k}"]`).textContent = stats[k];
+      replayBtn.disabled = !last;
+    };
+    const flow = stopAt => {
+      demo.classList.remove('is-flowing'); void demo.offsetWidth; demo.classList.add('is-flowing');
+      layers.forEach((l, i) => { l.classList.toggle('is-hit', i <= stopAt); l.classList.toggle('is-stop', i === stopAt); });
+    };
+    const write = (cls, text) => {
+      const li = document.createElement('li'); li.className = cls; li.textContent = text;
+      log.prepend(li); while (log.children.length > 4) log.lastChild.remove();
+    };
+    const reset = () => {
+      applied = new Map(); stats = { received: 0, applied: 0, ignored: 0, state: 'pending' }; last = null; seq = 0;
+      log.replaceChildren(); layers.forEach(l => l.classList.remove('is-hit', 'is-stop')); render();
+    };
+    // The whole idea in one function: look up the event id before changing anything.
+    const receive = id => {
+      stats.received++;
+      if (applied.has(id)) { stats.ignored++; flow(1); write('dup', `${id} replay → ignored, same result: ${applied.get(id)}`); }
+      else {
+        const result = `period ${++stats.applied} renewed`;
+        applied.set(id, result); stats.state = 'active'; flow(2); write('new', `${id} received → applied, ${result}`);
+      }
+      render();
+    };
+    demo.addEventListener('click', e => {
+      const a = e.target.closest('[data-idem]')?.dataset.idem;
+      if (a === 'send') receive(last = `evt_${(0x7f3a + ++seq * 0x1d).toString(16)}`);
+      if (a === 'replay' && last) receive(last);
+      if (a === 'reset') reset();
+    });
+    reset();
+  }
+
+  // Scroll progress (gold hairline under the header).
+  const bar = document.querySelector('.progress');
+  if (bar) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   // Print the full timeline.
   addEventListener('beforeprint', () => document.querySelectorAll('details.earlier').forEach(d => { d.open = true; }));
 })();

@@ -19,13 +19,11 @@ hero:
   # <span class="nb"> keeps phrases together when the line must wrap.
   headline_1: <span class="nb">Backend systems</span> <span class="nb">at scale.</span>
   headline_2: <span class="nb">AI agents</span> <span class="nb">in production.</span>
+  eyebrow: Senior Backend Engineer · 13+ years
   lead: >-
-    I'm Ashraf, a Senior Backend Engineer with 13+ years of experience
-    building backend systems. I specialize in payments, reliability and
-    production AI. Since 2022, I've worked on Sam Media's carrier-billing
-    platform, supporting a business that serves 1.5M+ subscribers. I designed,
-    implemented and maintain the AI operations solution that helps the team
-    run it.
+    I build reliable payment systems and AI tools for engineering teams. Since
+    2022, I've worked on carrier billing at Sam Media and built the AI agent
+    our team uses to investigate billing anomalies.
 
 # Company figures are Sam Media's own public numbers (sam-media.com/about-us).
 metrics:
@@ -44,6 +42,7 @@ metrics:
 
 # ── Selected work ─────────────────────────────────────────────
 billing:
+  headline: A payment event changes state once, however often it arrives.
   name: Payments reliability on a carrier-billing platform
   kind: Backend · Sam Media · proprietary
   summary: >-
@@ -75,6 +74,7 @@ billing:
       detail: state + event
 
 featured:
+  headline: An AI agent that gives every serious billing finding an owner.
   name: AI operations agent
   kind: Production AI agent · Sam Media · proprietary
   summary: >-
@@ -227,6 +227,21 @@ expertise:
       Coverage strategy, unit and Behat/Gherkin integration tests, regression
       testing, CI stability and Docker-based workflows.
     tools: PHPUnit · Behat · Mockery · Docker · GitLab CI · AWS
+
+# Short, generic principles; no claims or metrics.
+principles:
+  - title: Design for retries
+    text: >-
+      Callbacks, jobs and messages can arrive twice. The second delivery
+      must return the same result as the first.
+  - title: Give AI boundaries
+    text: >-
+      Least privilege, read-only access to data, and a person who decides
+      every action.
+  - title: Test what matters
+    text: >-
+      Cover the money paths and the failure modes first, then keep the suite
+      stable in CI.
 
 education:
   degree: B.Sc. Computer Science

@@ -61,9 +61,10 @@
   {%- capture cv_attrs %}href="{{ p.cv_pdf | relative_url }}" download="{{ p.cv_name }}" type="application/pdf"{% endcapture %}
 
   <header class="site-header">
+    <div class="progress" aria-hidden="true"></div>
     <div class="wrap header-inner">
       <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ p.name }}, home">
-        <img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="64" height="64" alt="">
+        <span class="mark-wrap"><img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="64" height="64" alt=""></span>
         <span class="brand-name">{{ p.name }}</span>
         <span class="brand-ar" lang="ar" dir="rtl">أشرف الألفي</span>
       </a>
