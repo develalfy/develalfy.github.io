@@ -141,7 +141,7 @@ main:focus { outline: none; }
 .hero-copy { container-type: inline-size; }
 .headline { margin-top: var(--s3); font-size: var(--fs-3xl); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
 /* Desktop: each sentence on one line. 7.5cqi keeps the longer line inside the column. */
-@media (min-width: 64em) { .headline { font-size: clamp(2.5rem, 7.6cqi, 3.5rem); } }
+@media (min-width: 64em) { .headline { font-size: clamp(2rem, 7.6cqi, 3.5rem); } }
 .headline > span { display: block; }
 .nb { white-space: nowrap; }
 .headline-2 { color: var(--text-2); }
@@ -401,8 +401,7 @@ main:focus { outline: none; }
 .prose .split-table li::before { top: .7em; }
 .prose .steps li::before { width: auto; height: auto; background: none; }
 .line { display: block; }
-.feature-alt .feature-visual { align-self: center; }
-.feature-alt .layers-out { margin-top: 0; padding-top: 0; }
+.feature-alt .feature-visual { align-self: stretch; }
 .hero-copy > .kicker { margin-top: 0; }
 @media (max-width: 47.99em) { .metric dd { display: none; } .metric { padding-block: var(--s4); } }
 
@@ -496,7 +495,7 @@ main:focus { outline: none; }
 @media (max-width: 35.99em) { .hero-art { width: min(78%, 18rem); } }
 
 /* console sits below the metrics, centred at reading width */
-.hero-grid > .console { width: 100%; max-width: 52rem; justify-self: center; }
+.hero-grid > .console { width: 100%; }
 @media (min-width: 64em) { .hero-grid > .console { margin-top: var(--s2); } }
 
 /* section divider: a rule with the logo's chip and traces at its centre */
@@ -532,3 +531,16 @@ main:focus { outline: none; }
 .lost .falcon { width: min(15rem, 60vw); margin-bottom: var(--s3); }
 .lost::before { right: auto; left: 0; top: 0; width: min(26rem, 100%); height: 24rem; background: radial-gradient(closest-side, rgba(15, 56, 110, .45), transparent); }
 .feature-title { line-height: 1.2; }
+
+/* review pass */
+.section .eyebrow::after { content: none; }   /* the divider above already carries the trace */
+.role-current { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.outcomes li { border-radius: 0 var(--r-md) var(--r-md) 0; }
+.hero-meta { align-items: baseline; }
+.hero::before { opacity: .6; }
+@media (max-width: 63.99em) {
+  .hero::before { -webkit-mask-image: radial-gradient(ellipse 70% 30% at 50% 92%, #000 5%, transparent 70%); mask-image: radial-gradient(ellipse 70% 30% at 50% 92%, #000 5%, transparent 70%); }
+}
+body { min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; }
+@media print { body { display: block; } }
