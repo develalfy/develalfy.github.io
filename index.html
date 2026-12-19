@@ -183,15 +183,9 @@ layout: default
         <p>{{ mr.summary }}</p>
         <figure class="mini review">
           <p class="viz-label mono">RenewalJob.php</p>
-<pre class="diff mono"><span class="dim">86</span>   if ($sub-&gt;isDue()) {
-<span class="dim">87</span> <span class="add">+     $gateway-&gt;charge($sub);</span></pre>
+<pre class="diff mono" tabindex="0"><span class="r"><span class="ln">86</span><span class="mk"> </span><span class="c">if ($sub-&gt;isDue()) {</span></span><span class="r add"><span class="ln">87</span><span class="mk">+</span><span class="c">    $gateway-&gt;charge($sub);</span></span></pre>
           <p class="diff-note"><span class="mono">review-bot · line 87</span> Two workers can pick up the same renewal and charge twice. Claim the renewal atomically, and pass a stable idempotency key where the gateway supports one.</p>
-<pre class="diff mono"><span class="del">-   if ($sub-&gt;isDue()) {</span>
-<span class="add">+   if ($repo-&gt;claimRenewal($sub, $period)) {</span>
-<span class="dim">    // one UPDATE … WHERE status = 'due'</span>
-<span class="del">-       $gateway-&gt;charge($sub);</span>
-<span class="add">+       $gateway-&gt;charge($sub,</span>
-<span class="add">+           key: "renewal-{$sub-&gt;id}-{$period}");</span></pre>
+<pre class="diff mono" tabindex="0"><span class="r del"><span class="ln">86</span><span class="mk">-</span><span class="c">if ($sub-&gt;isDue()) {</span></span><span class="r add"><span class="ln">86</span><span class="mk">+</span><span class="c">if ($repo-&gt;claimRenewal($sub, $period)) {</span></span><span class="r ctx"><span class="ln">87</span><span class="mk"> </span><span class="c">    // one UPDATE … WHERE status = 'due'</span></span><span class="r del"><span class="ln">87</span><span class="mk">-</span><span class="c">    $gateway-&gt;charge($sub);</span></span><span class="r add"><span class="ln">88</span><span class="mk">+</span><span class="c">    $gateway-&gt;charge($sub,</span></span><span class="r add"><span class="ln">89</span><span class="mk">+</span><span class="c">        key: "renewal-{$sub-&gt;id}-{$period}");</span></span></pre>
           <figcaption class="mini-note mono">Synthetic example, not production code</figcaption>
         </figure>
         <p class="stack mono">{{ mr.stack | join: ' · ' }}</p>

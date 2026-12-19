@@ -723,12 +723,11 @@ main { flex: 1; }
 .principles .text-link { margin-top: auto; padding-top: var(--s3); font-size: var(--fs-sm); }
 .projects { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 60em) {
-  .project-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--s6); align-items: start; }
+  .project-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: var(--s6); align-items: start; }
   .project-review > :not(.mini) { grid-column: 1; }
   .project-review > .mini { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
 }
 .review { display: grid; gap: var(--s3); }
-.review .diff { white-space: pre-wrap; }
 @media (prefers-reduced-motion: reduce) { .idem-burst li { animation: none; opacity: 1; } }
 @media print { .idem-burst, .social { display: none !important; } }
 .idem-log li.burst::before { content: "⇉ "; color: var(--honey); }
@@ -737,4 +736,23 @@ main { flex: 1; }
 .idem-log:empty { min-height: 3.25em; }
 @media (max-width: 59.99em) { .idem-burst { order: 2; } }
 .mini > .viz-label { padding: var(--s3) var(--s4) 0; }
-.review .diff > span { display: block; padding-left: 4ch; text-indent: -4ch; }
+/* MR diff: one grid row per line: number | marker | code (wrapped code stays in its column) */
+.review .diff { padding: var(--s2) 0; line-height: 1.55; white-space: normal; }
+.review .diff .r { display: grid; grid-template-columns: 3.5ch 2ch minmax(0, 1fr); padding-right: var(--s3); }
+.review .diff .ln { color: var(--text-3); text-align: right; padding-right: 1ch; user-select: none; }
+.review .diff .mk { text-align: center; user-select: none; }
+.review .diff .c { white-space: pre-wrap; overflow-wrap: break-word; padding-left: 2ch; text-indent: -2ch; }
+.review .diff .r.add { color: var(--ok); background: rgba(74, 222, 128, .06); }
+.review .diff .r.del { color: var(--red); background: rgba(248, 113, 113, .06); }
+.review .diff .r.ctx { color: var(--text-3); }
+.review { gap: var(--s2); }
+.review .diff { margin-inline: var(--s3); }
+.review .diff-note { margin: 0 var(--s3); }
+.review .diff .r { grid-template-columns: 3.5ch 2.5ch minmax(0, 1fr); }
+.review .mini-note { margin-top: var(--s1); }
+/* narrow screens: keep code lines intact and scroll the diff, rather than breaking at "->" */
+@media (max-width: 47.99em) {
+  .review .diff { overflow-x: auto; }
+  .review .diff .r { width: max-content; min-width: 100%; grid-template-columns: 3.5ch 2.5ch auto; }
+  .review .diff .c { white-space: pre; padding-left: 0; text-indent: 0; }
+}
