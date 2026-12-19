@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.className = 'js'</script>
 
   <link rel="preload" href="{{ '/assets/fonts/Geist-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/Manrope-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 
   {%- if page.url == '/404.html' %}
@@ -61,8 +62,9 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ p.name }}, home">
-        {% include monogram.svg %}
+        <img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="64" height="64" alt="">
         <span class="brand-name">{{ p.name }}</span>
+        <span class="brand-ar" lang="ar" dir="rtl">أشرف الألفي</span>
       </a>
       {%- capture nav %}
         <a href="{{ '/#work' | relative_url }}" data-nav="work"{% if page.url contains '/work/' %} aria-current="page"{% endif %}>Work</a>
@@ -89,7 +91,10 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand mono muted">{% include monogram.svg %}<span>© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</span></p>
+      <div class="footer-brand">
+        <img class="mark" src="{{ '/assets/brand/header-falcon.png' | relative_url }}" width="48" height="48" alt="" loading="lazy">
+        <p><span class="brand-name">{{ p.name }}</span> <span class="brand-ar" lang="ar" dir="rtl">أشرف الألفي</span><br><span class="mono muted">© {{ site.time | date: '%Y' }} {{ p.name }} · Jekyll, no trackers</span></p>
+      </div>
       <ul class="footer-links">
         <li><a href="https://github.com/{{ p.github }}" rel="me">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}/" rel="me">LinkedIn</a></li>

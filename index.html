@@ -25,27 +25,17 @@ layout: default
 
 
     <div class="hero-art" aria-hidden="true">
-      <svg class="wing-traces" viewBox="-700 0 2950 1328" focusable="false">
+      <svg class="traces" viewBox="0 0 600 470" fill="none" focusable="false">
         <defs>
-          <linearGradient id="tr-r" x1="1400" x2="2250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D4AF37" stop-opacity=".6"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient>
-          <linearGradient id="tr-l" x1="150" x2="-120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D4AF37" stop-opacity=".5"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient>
+          <g id="tr"><path pathLength="100" d="M300 268L355 228H492L535 185H584"/><path pathLength="100" d="M300 268L364 243H521L536 228H590"/><path pathLength="100" d="M300 268H471L506 303H552"/></g>
+          <g id="beam"><use href="#tr" stroke="#d4af37" stroke-opacity=".45"/><use href="#tr" class="pulse" stroke="#ffe6a0" stroke-width="3"/><g fill="#d4af37"><circle cx="584" cy="185" r="3"/><circle cx="590" cy="228" r="3"/><circle cx="552" cy="303" r="3"/></g></g>
         </defs>
-        <g fill="none" stroke-width="3">
-          <path stroke="url(#tr-r)" d="M1480 178H1690L1750 118H2240"/>
-          <path stroke="url(#tr-r)" d="M1490 322H1880"/>
-          <path stroke="url(#tr-r)" d="M1440 486H1640L1700 546H2060"/>
-          <path stroke="url(#tr-r)" d="M1370 622H1540L1600 682H1860"/>
-          <path stroke="url(#tr-l)" d="M70 178H-40L-90 128H-120"/>
-          <path stroke="url(#tr-l)" d="M60 322H-110"/>
-          <path stroke="url(#tr-l)" d="M110 486H-20L-70 536H-110"/>
-        </g>
-        <g fill="#D4AF37">
-          <circle cx="1750" cy="118" r="7" fill-opacity=".55"/><circle cx="1880" cy="322" r="7" fill-opacity=".4"/><circle cx="1700" cy="546" r="7" fill-opacity=".5"/><circle cx="1860" cy="682" r="7" fill-opacity=".3"/>
-          <circle cx="-90" cy="128" r="7" fill-opacity=".35"/><circle cx="-70" cy="536" r="7" fill-opacity=".4"/>
-        </g>
+        <use href="#beam"/><use href="#beam" transform="translate(600 0) scale(-1 1)"/>
       </svg>
       {% include falcon.html priority=true %}
     </div>
+
+    <div class="chip-divider" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#d4af37" stroke-width="2"><path d="M6 6H26V26H6Z M11 11H21V21H11Z M11 0V5M16 0V5M21 0V5M11 27V32M16 27V32M21 27V32M0 11H5M0 16H5M0 21H5M27 11H32M27 16H32M27 21H32"/></svg></div>
 
     <dl class="metrics">
       {%- for m in d.metrics %}
