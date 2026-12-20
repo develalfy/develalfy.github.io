@@ -134,7 +134,7 @@ layout: default
 <span class="l" style="--i:11"> </span>
 <span class="l" style="--i:12"><b class="ok">✓</b> report posted for the team</span></code></pre>
           <div class="viz" aria-hidden="true">
-            <p class="viz-label mono">Change vs. 7-day baseline</p>
+            <p class="viz-label mono">Change vs. recent baseline</p>
             <ul class="bars">
               {%- for r in f.sample %}
               <li class="{{ r.sev }}"><span class="mono">{{ r.op }}</span><span class="track"><i{% if r.neg %} class="neg"{% endif %} style="--w:{{ r.w }}%"></i></span><b class="mono">{{ r.signal }} {{ r.change }}</b></li>

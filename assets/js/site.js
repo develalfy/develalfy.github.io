@@ -105,7 +105,8 @@
       applied = new Map(); stats = { received: 0, applied: 0, ignored: 0, state: 'pending' }; last = null; seq = 0;
       log.replaceChildren(); $('.idem-burst').replaceChildren(); layers.forEach(l => l.classList.remove('is-hit', 'is-stop')); render();
     };
-    // The whole idea in one function: look up the event id before changing anything.
+    // The whole idea in one function. ponytail: a Map stands in for a unique key claimed inside the transaction;
+    // in a real system the claim and the change commit together, so a second claim fails and changes nothing.
     const receive = id => {
       stats.received++;
       if (applied.has(id)) { stats.ignored++; flow(1); write('dup', `${id} repeat → already applied, no second effect (${applied.get(id)})`); }

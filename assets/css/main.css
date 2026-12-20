@@ -794,3 +794,6 @@ main { flex: 1; }
 .principles li > p { margin-bottom: var(--s4); }
 .principles .faq-item + .text-link { margin-top: 0; }
 .principles:has(details[open]) { align-items: start; }   /* an open decision grows its own card, not the row */
+@media (max-width: 47.99em) { .metric:nth-child(3) { padding-left: 0; } }
+.case-facts a { color: inherit; text-decoration: underline; text-decoration-color: rgba(212, 175, 55, .6); text-underline-offset: 3px; }
+.case-facts a:hover { color: var(--honey); }

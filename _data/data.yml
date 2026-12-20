@@ -34,7 +34,7 @@ metrics:
   - value: AI Agents
     label: Production engineering & automation
   - value: Leadership
-    label: Led a cross-functional squad
+    label: Led a cross‑functional squad  # U+2011 non-breaking hyphen keeps the word whole when the label wraps
 
 # ── Selected work ─────────────────────────────────────────────
 billing:
@@ -63,11 +63,11 @@ billing:
   # Illustrative idempotency pattern, not the production design.
   layers:
     - name: Payment callback arrives
-      detail: maybe a retry
-    - name: Already applied?
-      detail: yes → no second effect
-    - name: Apply once, in one transaction
-      detail: state + event
+      detail: maybe a repeat
+    - name: Claim its event id
+      detail: unique key · a repeat stops here
+    - name: Apply the effect once
+      detail: state + event, same commit
 
 featured:
   headline: An AI agent that gives every serious billing finding an owner.
@@ -152,17 +152,16 @@ experiences:
         subscription lifecycle, PIN verification, micro-billing and payment
         callbacks.
       - >-
-        Implemented payment event handling so retries and concurrent deliveries
-        apply each business effect once: idempotency safeguards, consistent
-        transactions and reliable RabbitMQ event processing.
+        Implemented idempotency safeguards, consistent transactions and
+        reliable RabbitMQ event processing so retries and concurrent deliveries
+        apply each business effect once.
       - >-
         Defined the PHPUnit coverage strategy and led its implementation; added
         Behat/Gherkin integration tests and improved regression testing and CI
         stability.
       - >-
-        Investigate production incidents end to end, from root cause and
-        recovery validation to the revenue impact analysis the business uses to
-        decide what follows.
+        Investigate production incidents end to end: root cause, recovery
+        validation and revenue impact analysis.
       - >-
         Designed, implemented and maintain the team's production AI operations
         solution: read-only anomaly detection, severity ranking and a named
@@ -173,7 +172,7 @@ experiences:
         Hub.
       - >-
         Develop SMPP-based SMS workflows; contributed to MySQL 8 modernization,
-        sensitive-data redaction and dependency auditing.
+        sensitive-data redaction, dependency auditing and observability.
     stack: PHP · Symfony · Doctrine · MySQL 8 · PostgreSQL · RabbitMQ · SMPP · Docker · GitLab CI
 
   - role: Backend Developer & Squad Lead
@@ -222,8 +221,8 @@ earlier:
 expertise:
   - area: Payments & billing
     how: >-
-      Subscription billing flows from sign-up to renewal, where every callback
-      has a money consequence.
+      Carrier-billing flows from sign-up to renewal, where retries and
+      repeated callbacks carry real money consequences.
     tools: Carrier billing (DCB) · payment gateways · mobile operator APIs
   - area: Reliability & correctness
     how: >-
@@ -257,7 +256,7 @@ principles:
     link: Try the simulation
     href: /#idempotency-demo
     text: >-
-      Callbacks, jobs and messages can arrive twice. A repeat must never
+      Callbacks, jobs and messages can arrive twice. A duplicate must never
       repeat the business effect: no second charge, renewal or message.
   - title: Give AI boundaries
     link: How the AI agent works
@@ -276,12 +275,15 @@ principles:
 decisions:
   - q: A payment succeeds, but the response is lost?
     approach: >-
-      Treat the payment as possibly completed. Retry with the same idempotency
-      key, or ask the provider for the payment's status, before charging
-      again, and keep the subscription in a pending state until it is known.
+      From the caller's side the result is unknown, not failed. Keep the
+      subscription pending, wait for the provider's callback or query the
+      charge status, and retry only with the original request id when the
+      provider deduplicates on it. Cases still unresolved after a fixed time
+      go to a person.
     alternatives: >-
-      Never retrying loses revenue and leaves the subscriber in the wrong
-      state. Retrying with a new request risks a double charge.
+      Treating the timeout as a failure can leave someone charged without
+      service, or drop a renewal that went through. Sending a fresh charge
+      request risks a double charge.
     tradeoff: >-
       An explicit "unknown" state and a status check add work to every flow,
       but a delayed answer is cheaper than charging someone twice.
@@ -295,8 +297,10 @@ decisions:
       becomes a production change. Not using AI is safe, but signals keep
       going unread.
     tradeoff: >-
-      Human review adds delay, and a wrong finding still costs someone's time.
-      Each one should feed back into the prompts and checks.
+      Human review adds delay, and false alarms cost time. The quieter risk is
+      a missed anomaly, or a reviewer who stops checking the evidence, so
+      existing alerts stay in place and the agent's silence is never proof
+      that nothing is wrong.
   - q: Introducing tests into a legacy system?
     approach: >-
       Start on the money paths. Pin current behaviour with characterization
