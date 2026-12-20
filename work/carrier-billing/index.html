@@ -67,7 +67,7 @@ permalink: /work/carrier-billing/
       <h2 id="b-dup">Idempotency and concurrency</h2>
       <div class="prose">
         <p>The same payment event can arrive more than once: a retry, a repeated callback, or two workers handling related work at the same moment. The goal is that every event changes subscription state once, and consistently.</p>
-        <p>Idempotency here is about business effects, not identical responses: a repeated callback must never charge, renew or notify a second time, even if the reply to it differs.</p>
+        <p>Idempotency here is about business effects, not identical responses: the safeguards are designed to prevent a repeated callback from charging, renewing or notifying a second time, even if the reply to it differs.</p>
         <p>I work on the safeguards for this: idempotent handling of retries and repeated callbacks, concurrency control, and transactions that keep related writes together. The general pattern:</p>
         <ol class="layers layers-wide">
           {%- for l in b.layers %}
@@ -82,7 +82,7 @@ permalink: /work/carrier-billing/
       <h2 id="b-queue">Messaging</h2>
       <div class="prose">
         <p>Much of the billing flow runs as events on RabbitMQ. I work on that event processing, including retries.</p>
-        <p>Subscribers are also reached by SMS. I work on SMPP-based SMS workflows, delivery reports and the reliability of the connections behind them.</p>
+        <p>Subscribers are also reached by SMS. I work on SMPP-based SMS workflows and their delivery reports.</p>
       </div>
     </section>
 

@@ -48,12 +48,12 @@ billing:
   points:
     - title: Idempotency and concurrency
       detail: >-
-        Safeguards so a retry, a repeated callback or a concurrent worker
-        never repeats a business effect such as a charge or a renewal.
+        Safeguards designed to prevent duplicate business effects, such as a
+        second charge or renewal, when callbacks retry, repeat or race.
     - title: Messaging and events
       detail: >-
         RabbitMQ event processing and SMPP-based SMS workflows, including
-        delivery reports and connection reliability.
+        delivery reports.
     - title: Testing and incidents
       detail: >-
         I defined the PHPUnit coverage strategy and led its implementation, and
@@ -70,7 +70,7 @@ billing:
       detail: state + event, same commit
 
 featured:
-  headline: An AI agent that gives every serious billing finding an owner.
+  headline: An AI agent that gives serious billing findings a named owner.
   name: AI operations agent
   kind: Production AI agent · Sam Media · proprietary
   summary: >-
@@ -152,9 +152,9 @@ experiences:
         subscription lifecycle, PIN verification, micro-billing and payment
         callbacks.
       - >-
-        Implemented idempotency safeguards, consistent transactions and
-        reliable RabbitMQ event processing so retries and concurrent deliveries
-        apply each business effect once.
+        Implemented idempotency safeguards, transaction consistency and
+        reliable RabbitMQ event processing, designed to prevent duplicate
+        business effects from retries and concurrent deliveries.
       - >-
         Defined the PHPUnit coverage strategy and led its implementation; added
         Behat/Gherkin integration tests and improved regression testing and CI
@@ -164,15 +164,16 @@ experiences:
         validation and revenue impact analysis.
       - >-
         Designed, implemented and maintain the team's production AI operations
-        solution: read-only anomaly detection, severity ranking and a named
-        owner for each serious finding.
+        solution: read-only anomaly detection, severity ranking, conversational
+        investigations and owner tracking until findings are resolved.
       - >-
         Implemented the GitLab integration for the team's AI code review as a
         core contributor to the initiative, and founded the AI Agent Skills
         Hub.
       - >-
-        Develop SMPP-based SMS workflows; contributed to MySQL 8 modernization,
-        sensitive-data redaction, dependency auditing and observability.
+        Develop SMPP-based SMS workflows with delivery reports; contributed to
+        MySQL 8 modernization, sensitive-data redaction, dependency auditing,
+        observability and customer support API design.
     stack: PHP · Symfony · Doctrine · MySQL 8 · PostgreSQL · RabbitMQ · SMPP · Docker · GitLab CI
 
   - role: Backend Developer & Squad Lead
@@ -256,8 +257,9 @@ principles:
     link: Try the simulation
     href: /#idempotency-demo
     text: >-
-      Callbacks, jobs and messages can arrive twice. A duplicate must never
-      repeat the business effect: no second charge, renewal or message.
+      Callbacks, jobs and messages can arrive twice. Handlers are designed
+      to prevent duplicate business effects: a second charge, renewal or
+      message.
   - title: Give AI boundaries
     link: How the AI agent works
     href: /work/ai-operations-agent/#c-how
@@ -294,8 +296,8 @@ decisions:
       before anyone acts.
     alternatives: >-
       Letting the agent act on its own is faster, but a wrong conclusion then
-      becomes a production change. Not using AI is safe, but signals keep
-      going unread.
+      becomes a production change. Manual review avoids model errors but can
+      miss signals at scale.
     tradeoff: >-
       Human review adds delay, and false alarms cost time. The quieter risk is
       a missed anomaly, or a reviewer who stops checking the evidence, so

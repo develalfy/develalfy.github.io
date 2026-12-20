@@ -24,7 +24,7 @@ permalink: /work/ai-operations-agent/
       <h2 id="k-outcomes" class="mini-head mono">Key outcomes</h2>
       <ul class="outcomes">
         <li><strong>In production.</strong> A severity-ranked report on billing health, on a schedule.</li>
-        <li><strong>An owner for every serious finding.</strong> High-severity findings name a person and are tracked until resolved.</li>
+        <li><strong>A named owner for serious findings.</strong> High-severity findings name a person and are tracked until resolved.</li>
         <li><strong>Least privilege by design.</strong> The agent has read-only access to production data and cannot modify production systems. Separately, it posts reports and tracks finding status for the team.</li>
       </ul>
     </section>
@@ -124,7 +124,7 @@ permalink: /work/ai-operations-agent/
         <div class="decision">
           <h3>Least privilege, people in the loop</h3>
           <p>The agent has read-only access to production data and cannot modify production systems; its reporting and status tracking happen outside production. That does not make a wrong answer harmless: a wrong finding can still send someone in the wrong direction. That is why findings go to a named owner who checks them before anyone acts.</p>
-          <p class="trade"><span class="mono">Trade-off</span> It can suggest a fix but never apply one. People stay responsible for every change in production.</p>
+          <p class="trade"><span class="mono">Trade-off</span> It can suggest a fix but has no access to apply one. People stay responsible for changes in production.</p>
         </div>
         <div class="decision">
           <h3>Severity and an owner, not more alerts</h3>
