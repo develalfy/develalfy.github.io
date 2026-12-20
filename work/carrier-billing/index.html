@@ -10,12 +10,12 @@ permalink: /work/carrier-billing/
   <div class="wrap">
     <a class="case-back" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
     <p class="eyebrow mono"><span>Case study</span> {{ b.kind }}</p>
-    <h1>Keeping money correct on a carrier-billing platform.</h1>
-    <p class="case-lead">{{ b.summary }}</p>
+    <h1>When a payment arrives twice.</h1>
+    <p class="case-lead">How I keep carrier-billing payments correct when callbacks retry, repeat or race each other: idempotency, testing and incident investigation on a high-availability PHP platform.</p>
     <dl class="case-facts">
       <div><dt>Role</dt><dd>Senior engineer on the billing integrations</dd></div>
       <div><dt>Where</dt><dd>Sam Media, 2022 — present</dd></div>
-      <div><dt>Company scale</dt><dd>1.5M+ subscribers · 90 operators · 46 countries</dd></div>
+      <div><dt>Company scale</dt><dd><a href="https://sam-media.com/about-us/">1.5M+ subscribers · 90 mobile operators · 46 countries</a> <span class="dim">(Sam Media's public figures)</span></dd></div>
       <div><dt>Stack</dt><dd>{{ b.stack | join: ', ' }}</dd></div>
       <div><dt>Reading time</dt><dd>{{ mins }} min</dd></div>
     </dl>
@@ -46,7 +46,7 @@ permalink: /work/carrier-billing/
     <section class="case-section" aria-labelledby="b-context">
       <h2 id="b-context">Context</h2>
       <div class="prose">
-        <p>Carrier billing charges a subscription to the subscriber's phone bill through the mobile operator. Sam Media serves more than <strong>1.5 million subscribers</strong> on <strong>90 mobile network operators</strong> in 46 countries (its public figures). The platform behind it is a high-availability PHP system with RabbitMQ for asynchronous work, and I work on its international billing integrations.</p>
+        <p>Carrier billing charges a subscription to the subscriber's phone bill through the mobile operator. The platform behind it is a high-availability PHP system with RabbitMQ for asynchronous work, and I work on its international billing integrations.</p>
         <p>In this domain a bug is rarely a crash. It is a subscriber charged twice, or a renewal that quietly never happens. Both cost money and trust, and neither shows up as an error page, so correctness has to be designed in.</p>
       </div>
     </section>
@@ -67,6 +67,7 @@ permalink: /work/carrier-billing/
       <h2 id="b-dup">Idempotency and concurrency</h2>
       <div class="prose">
         <p>The same payment event can arrive more than once: a retry, a repeated callback, or two workers handling related work at the same moment. The goal is that every event changes subscription state once, and consistently.</p>
+        <p>Idempotency here is about business effects, not identical responses: a repeated callback must never charge, renew or notify a second time, even if the reply to it differs.</p>
         <p>I work on the safeguards for this: idempotent handling of retries and repeated callbacks, concurrency control, and transactions that keep related writes together. The general pattern:</p>
         <ol class="layers layers-wide">
           {%- for l in b.layers %}
@@ -137,7 +138,7 @@ permalink: /work/carrier-billing/
     <p class="note case-note">The platform is proprietary, so this page leaves out internal names, partners, architecture details, metrics and incident specifics.</p>
     <a class="next-case" href="{{ '/work/ai-operations-agent/' | relative_url }}">
       <span class="mini-head mono">Next case study</span>
-      <span class="next-title">An AI agent that gives every serious finding an owner <span aria-hidden="true">→</span></span>
+      <span class="next-title">From billing anomalies to action <span aria-hidden="true">→</span></span>
     </a>
     <p class="case-ask"><a class="text-link" href="{{ '/#contact' | relative_url }}">Ask me about it <span aria-hidden="true">→</span></a></p>
   </div>

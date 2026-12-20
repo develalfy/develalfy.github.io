@@ -78,6 +78,7 @@ layout: default
           <button type="button" class="btn btn-sm btn-secondary" data-idem="burst">Simulate 10 concurrent deliveries</button>
           <button type="button" class="btn btn-sm btn-secondary" data-idem="reset">Reset</button>
         </div>
+        <p class="idem-hint">The concurrency run starts fresh: it clears earlier events, then delivers one new event 10 times at once.</p>
         <div class="idem-board">
           <ol class="layers">
             {%- for l in b.layers %}
@@ -125,21 +126,19 @@ layout: default
           <pre class="term"><code><span class="l" style="--i:0"><b class="p">$</b> agent report</span>
 <span class="l" style="--i:1"><b class="ok">✓</b> sources connected <i>· read-only</i></span>
 <span class="l" style="--i:2"><b class="ok">✓</b> logs and databases analysed</span>
-<span class="l" style="--i:3"><b class="ok">✓</b> 3 anomalies ranked</span>
+<span class="l" style="--i:3"><b class="ok">✓</b> {{ f.sample.size }} anomalies ranked</span>
 <span class="l" style="--i:4"> </span>
-<span class="l" style="--i:5"><b class="red">●</b> RED     op-17  renewals −42%</span>
-<span class="l" style="--i:6"><i>          @owner-a · investigating</i></span>
-<span class="l" style="--i:7"><b class="orange">●</b> ORANGE  op-04  callback errors +31%</span>
-<span class="l" style="--i:8"><i>          @owner-b · awaiting reply</i></span>
-<span class="l" style="--i:9"><b class="yellow">●</b> YELLOW  op-52  opt-outs +18%</span>
-<span class="l" style="--i:10"> </span>
-<span class="l" style="--i:11"><b class="ok">✓</b> report posted for the team</span></code></pre>
+{%- for r in f.sample %}{% assign i = forloop.index0 | times: 2 | plus: 5 %}
+<span class="l" style="--i:{{ i }}"><b class="{{ r.sev }}">●</b> {{ r.sev | upcase | append: '       ' | slice: 0, 7 }} {{ r.op }}  {{ r.signal }} {{ r.change }}</span>
+<span class="l" style="--i:{{ i | plus: 1 }}"><i>          {{ r.status }}</i></span>{% endfor %}
+<span class="l" style="--i:11"> </span>
+<span class="l" style="--i:12"><b class="ok">✓</b> report posted for the team</span></code></pre>
           <div class="viz" aria-hidden="true">
             <p class="viz-label mono">Change vs. 7-day baseline</p>
             <ul class="bars">
-              <li class="red"><span class="mono">op-17</span><span class="track"><i class="neg" style="--w:42%"></i></span><b class="mono">renewals −42%</b></li>
-              <li class="orange"><span class="mono">op-04</span><span class="track"><i style="--w:31%"></i></span><b class="mono">callback errors +31%</b></li>
-              <li class="yellow"><span class="mono">op-52</span><span class="track"><i style="--w:18%"></i></span><b class="mono">opt-outs +18%</b></li>
+              {%- for r in f.sample %}
+              <li class="{{ r.sev }}"><span class="mono">{{ r.op }}</span><span class="track"><i{% if r.neg %} class="neg"{% endif %} style="--w:{{ r.w }}%"></i></span><b class="mono">{{ r.signal }} {{ r.change }}</b></li>
+              {%- endfor %}
             </ul>
             <p class="axis mono"><span>−50%</span><span>0</span><span>+50%</span></p>
             <p class="viz-foot mono">ranked by severity → owner assigned</p>
@@ -192,7 +191,7 @@ layout: default
       </article>
 
       {%- assign hub = d.projects[1] %}
-      <article class="project">
+      <article class="project project-review project-hub">
         <p class="kind mono">{{ hub.kind }}</p>
         <h3>{{ hub.name }}</h3>
         <p>{{ hub.summary }}</p>
@@ -258,7 +257,17 @@ layout: default
     </header>
     <ul class="principles">
       {%- for pr in d.principles %}
-      <li><span class="mono">{{ forloop.index | prepend: 'P0' }}</span><h3>{{ pr.title }}</h3><p>{{ pr.text }}</p><a class="text-link" href="{{ pr.href | relative_url }}">{{ pr.link }} <span aria-hidden="true">→</span></a></li>
+      <li><span class="mono">{{ forloop.index | prepend: 'P0' }}</span><h3>{{ pr.title }}</h3><p>{{ pr.text }}</p>
+        {%- assign q = d.decisions[forloop.index0] %}
+        <details class="earlier faq-item">
+          <summary><span><span class="faq-kicker mono">Engineering decision</span>{{ q.q }}</span></summary>
+          <dl class="faq-body">
+            <div><dt>Approach</dt><dd>{{ q.approach }}</dd></div>
+            <div><dt>Alternatives</dt><dd>{{ q.alternatives }}</dd></div>
+            <div><dt>Risk &amp; trade-off</dt><dd>{{ q.tradeoff }}</dd></div>
+          </dl>
+        </details>
+        <a class="text-link" href="{{ pr.href | relative_url }}">{{ pr.link }} <span aria-hidden="true">→</span></a></li>
       {%- endfor %}
     </ul>
     <dl class="expertise">
@@ -281,7 +290,7 @@ layout: default
     </header>
     <div class="background">
       <div>
-        <h3 class="mini-head mono">Education</h3>
+        <h3 class="mini-head mono">Education &amp; credentials</h3>
         <p class="bg-title">{{ d.education.degree }}</p>
         <p class="muted">{{ d.education.school }}</p>
         <p class="bg-title spaced">{{ d.education.cert }}</p>

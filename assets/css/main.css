@@ -192,8 +192,8 @@ main:focus { outline: none; }
   .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 /* ponytail: sized to the column so 9-char words ("AI Agents") fit at 320px */
-.metric-value { font-size: clamp(1.125rem, 7cqi, var(--fs-2xl)); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (min-width: 48em) { .metric-value { font-size: clamp(1.25rem, 3.4cqi, var(--fs-2xl)); } }
+.metric-value { font-size: clamp(1rem, 6.2cqi, var(--fs-2xl)); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 48em) { .metric-value { font-size: clamp(1.125rem, 3.1cqi, var(--fs-2xl)); } }
 .metric-label { font-size: var(--fs-sm); color: var(--text); line-height: 1.45; margin-top: var(--s1); text-wrap: balance; }
 
 /* ── sections ────────────────────────────────────── */
@@ -756,3 +756,41 @@ main { flex: 1; }
   .review .diff .r { width: max-content; min-width: 100%; grid-template-columns: 3.5ch 2.5ch auto; }
   .review .diff .c { white-space: pre; padding-left: 0; text-indent: 0; }
 }
+
+/* ── final upgrade round ─────────── */
+.idem-hint { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.45; }
+@media (max-width: 59.99em) { .idem-hint { order: 1; } }
+.no-js .idem-hint { display: none; }
+@media print { .idem-hint { display: none !important; } }
+/* engineering decisions: native <details> inside each principle card */
+.principles .faq-item { margin-top: var(--s4); }
+.faq-item summary { align-items: flex-start; padding-block: var(--s3); font-size: var(--fs-sm); line-height: 1.4; text-wrap: balance; }
+.faq-item summary::before { flex: none; margin-top: .1rem; }
+.faq-kicker { display: block; font-size: var(--fs-xs); color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: var(--s1); }
+.faq-body { display: grid; gap: var(--s3); padding: var(--s1) 0 var(--s3); }
+.faq-body dt { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--honey); letter-spacing: .06em; text-transform: uppercase; }
+.faq-body dd { margin-top: var(--s1); font-size: var(--fs-sm); color: var(--text-2); }
+@media (min-width: 60em) { .project-hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .project-hub > .mini { align-self: center; } }
+/* mobile: falcon ~12% smaller, tighter section rhythm */
+@media (max-width: 47.99em) {
+  .hero-art .falcon { width: 53%; }
+  .hero-art { aspect-ratio: 1.85; }
+  .section { padding-top: 2.25rem; }
+  .section::before { margin-bottom: 1.5rem; }
+  .section-head { margin-bottom: var(--s5); }
+}
+@media (max-width: 47.99em) { .metric + .metric { padding-left: var(--s4); } .metric { padding-right: var(--s3); } }
+/* mobile: the console's chart repeats its terminal lines, so phones show the terminal only */
+@media (max-width: 47.99em) {
+  .feature-ai .viz { display: none; }
+  .feature { gap: var(--s5); }
+  .feature .psr { margin-top: var(--s5); }
+  .ex { padding-top: var(--s4); padding-bottom: var(--s4); }
+  .principles li { padding: var(--s4); }
+}
+.principles .faq-kicker { color: var(--text-3); }
+.principles .faq-item { margin-top: auto; padding-top: 0; }
+.principles p + .faq-item { margin-top: auto; }
+.principles li > p { margin-bottom: var(--s4); }
+.principles .faq-item + .text-link { margin-top: 0; }
+.principles:has(details[open]) { align-items: start; }   /* an open decision grows its own card, not the row */

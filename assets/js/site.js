@@ -82,7 +82,7 @@
   const art = document.querySelector('.hero-art');
   if (art) addEventListener('load', () => setTimeout(() => art.classList.add('is-pulsing'), 250));
 
-  // Idempotency demo (synthetic): a callback is applied once; replaying its id returns the stored result.
+  // Idempotency demo (synthetic): a callback's business effect is applied once; a repeat of its id changes nothing.
   const demo = document.querySelector('.idem');
   if (demo) {
     const $ = s => demo.querySelector(s);
@@ -108,7 +108,7 @@
     // The whole idea in one function: look up the event id before changing anything.
     const receive = id => {
       stats.received++;
-      if (applied.has(id)) { stats.ignored++; flow(1); write('dup', `${id} replay → ignored, same result: ${applied.get(id)}`); }
+      if (applied.has(id)) { stats.ignored++; flow(1); write('dup', `${id} repeat → already applied, no second effect (${applied.get(id)})`); }
       else {
         const result = `period ${++stats.applied} renewed`;
         applied.set(id, result); stats.state = 'active'; flow(2); write('new', `${id} received → applied, ${result}`);
@@ -128,7 +128,7 @@
           receive(id);
           const li = document.createElement('li'); li.style.setProperty('--i', i); if (!i) li.className = 'won'; return li;
         }));
-        log.replaceChildren(); write('burst', `10 concurrent deliveries of ${id} → 1 applied, 9 ignored`);
+        log.replaceChildren(); write('burst', `fresh run: 10 concurrent deliveries of ${id} → 1 applied, 9 ignored`);
       }
     });
     reset();
