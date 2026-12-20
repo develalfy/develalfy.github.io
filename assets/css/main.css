@@ -183,7 +183,7 @@ main:focus { outline: none; }
 .console-note { padding: var(--s3) var(--s5); border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--text-3); }
 
 /* metrics */
-.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(3rem, 7vh, 4.5rem); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.metrics { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(3rem, 7vh, 4.5rem); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 @media (min-width: 48em) { .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .metric { padding: var(--s5) var(--s4) var(--s5) 0; }
 .metric + .metric { padding-left: var(--s5); border-left: 1px solid var(--line); }
@@ -191,10 +191,10 @@ main:focus { outline: none; }
   .metric:nth-child(3) { padding-left: 0; border-left: 0; }
   .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-.metric dt { display: flex; flex-direction: column; }
-.metric-value { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.metric-label { font-size: var(--fs-sm); color: var(--text); margin-top: var(--s1); }
-.metric dd { font-size: var(--fs-sm); color: var(--text-3); line-height: 1.45; }
+/* ponytail: sized to the column so 9-char words ("AI Agents") fit at 320px */
+.metric-value { font-size: clamp(1.125rem, 7cqi, var(--fs-2xl)); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 48em) { .metric-value { font-size: clamp(1.25rem, 3.4cqi, var(--fs-2xl)); } }
+.metric-label { font-size: var(--fs-sm); color: var(--text); line-height: 1.45; margin-top: var(--s1); text-wrap: balance; }
 
 /* ── sections ────────────────────────────────────── */
 .section { padding-block: clamp(4rem, 10vw, 7rem) 0; }
@@ -405,7 +405,7 @@ main:focus { outline: none; }
 .line { display: block; }
 .feature-alt .feature-visual { align-self: stretch; }
 .hero-copy > .kicker { margin-top: 0; }
-@media (max-width: 47.99em) { .metric dd { display: none; } .metric { padding-block: var(--s4); } }
+@media (max-width: 47.99em) { .metric { padding-block: var(--s4); } }
 
 /* ── accent + interaction pass ─────────────────────── */
 .headline > span:first-child { color: var(--ivory); }

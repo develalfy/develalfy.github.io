@@ -28,17 +28,13 @@ hero:
 # Company figures are Sam Media's own public numbers (sam-media.com/about-us).
 metrics:
   - value: 13+
-    label: years in production
-    context: PHP backends since 2013
-  - value: 1.5M+
-    label: subscribers at Sam Media
-    context: company's public figure
-  - value: "90"
-    label: mobile operators
-    context: in 46 countries, Sam Media
+    label: Years in backend engineering
+  - value: Payments
+    label: Carrier billing & reliability
+  - value: AI Agents
+    label: Built for production
   - value: CSD®
     label: Certified Scrum Developer
-    context: Scrum Alliance credential
 
 # ── Selected work ─────────────────────────────────────────────
 billing:

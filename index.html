@@ -38,8 +38,8 @@ layout: default
     <dl class="metrics">
       {%- for m in d.metrics %}
       <div class="metric">
-        <dt><span class="metric-value">{{ m.value }}</span> <span class="metric-label">{{ m.label }}</span></dt>
-        <dd>{{ m.context }}</dd>
+        <dt class="metric-value">{{ m.value }}</dt>
+        <dd class="metric-label">{{ m.label | escape }}</dd>
       </div>
       {%- endfor %}
     </dl>
